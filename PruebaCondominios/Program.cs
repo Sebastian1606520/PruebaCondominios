@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PruebaCondominios.Data;
 using PruebaCondominios.Models;
 using PruebaCondominios.Services;
+using PruebaCondominios.Utilitarios;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -47,18 +48,22 @@ builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 builder.Services.AddScoped<ICuotaService, CuotaService>();
 builder.Services.AddHostedService<EmisionCuotasWorker>();
 
-
-var hasher = new Microsoft.AspNetCore.Identity.PasswordHasher<
-    PruebaCondominios.Models.Usuario>();
-
-var usuarioTemporal = new PruebaCondominios.Models.Usuario();
-
-string hash = hasher.HashPassword(usuarioTemporal, "1234");
-
-Console.WriteLine("HASH GENERADO: " + hash);
-
-
 var app = builder.Build();
+
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        await PruebaCondominios.Utilitarios.InicializadorDatos.InicializarAsync(services);
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Ocurrió un error al inicializar la base de datos o los datos iniciales.");
+    }
+}
 
 // ========================================
 // CONFIGURACIÓN DEL PIPELINE HTTP

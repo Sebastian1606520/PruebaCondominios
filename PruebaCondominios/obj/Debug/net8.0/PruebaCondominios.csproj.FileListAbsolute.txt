@@ -446,3 +446,4 @@ C:\Users\Sebas\OneDrive\Desktop\CondoMaster\PruebaCondominios (2)\PruebaCondomin
 C:\Users\Sebas\OneDrive\Desktop\CondoMaster\PruebaCondominios (2)\PruebaCondominios\obj\Debug\net8.0\HotReload\browser-tools-key.private.json
 C:\Users\Sebas\OneDrive\Desktop\CondoMaster\PruebaCondominios (2)\PruebaCondominios\obj\Debug\net8.0\jsmodules\jsmodules.build.manifest.json
 C:\Users\Sebas\OneDrive\Desktop\CondoMaster\PruebaCondominios (2)\PruebaCondominios\obj\Debug\net8.0\scopedcss\scopedcss.cache
+C:\Users\Sebas\OneDrive\Desktop\CondoMaster\PruebaCondominios (2)\PruebaCondominios\obj\Debug\net8.0\PruebaCondominios.sourcelink.json

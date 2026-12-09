@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PruebaCondominios")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+90e96ef57c60c376398b1c3fff6fcff44ad00af0")]
 [assembly: System.Reflection.AssemblyProductAttribute("PruebaCondominios")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PruebaCondominios")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

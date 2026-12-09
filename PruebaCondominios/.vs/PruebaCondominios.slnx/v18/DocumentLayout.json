@@ -3,6 +3,54 @@
   "WorkspaceRootPath": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\utilitarios\\inicializadordatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:utilitarios\\inicializadordatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\filters\\permisoattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:filters\\permisoattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\models\\rol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:models\\rol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\models\\entidadauditable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:models\\entidadauditable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\models\\usuariorol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:models\\usuariorol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\models\\usuariocondominio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:models\\usuariocondominio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\models\\permisos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:models\\permisos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\views\\arriendoareacomuns\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:views\\arriendoareacomuns\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -35,6 +83,164 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "InicializadorDatos.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Utilitarios\\InicializadorDatos.cs",
+              "RelativeDocumentMoniker": "Utilitarios\\InicializadorDatos.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Utilitarios\\InicializadorDatos.cs",
+              "RelativeToolTip": "Utilitarios\\InicializadorDatos.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAAAFgAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T17:00:29.51Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PermisoAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Filters\\PermisoAttribute.cs",
+              "RelativeDocumentMoniker": "Filters\\PermisoAttribute.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Filters\\PermisoAttribute.cs",
+              "RelativeToolTip": "Filters\\PermisoAttribute.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAiwFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:56:40.35Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAEoBAAAAAAAAAAAiwGQBAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-09T16:56:03.119Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Rol.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\Rol.cs",
+              "RelativeDocumentMoniker": "Models\\Rol.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\Rol.cs",
+              "RelativeToolTip": "Models\\Rol.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAqwBkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:55:42.864Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAFIBAAAAAAAAAAAYwGwBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:54:51.99Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EntidadAuditable.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\EntidadAuditable.cs",
+              "RelativeDocumentMoniker": "Models\\EntidadAuditable.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\EntidadAuditable.cs",
+              "RelativeToolTip": "Models\\EntidadAuditable.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAuwDIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:54:41.725Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAADoAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:53:17.428Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAIICAAAAAAAAAAAQwJYCAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:50:30.628Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UsuarioRol.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\UsuarioRol.cs",
+              "RelativeDocumentMoniker": "Models\\UsuarioRol.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\UsuarioRol.cs",
+              "RelativeToolTip": "Models\\UsuarioRol.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:47:18.122Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UsuarioCondominio.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\UsuarioCondominio.cs",
+              "RelativeDocumentMoniker": "Models\\UsuarioCondominio.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\UsuarioCondominio.cs",
+              "RelativeToolTip": "Models\\UsuarioCondominio.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:47:14.947Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\Usuario.cs",
+              "RelativeDocumentMoniker": "Models\\Usuario.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\Usuario.cs",
+              "RelativeToolTip": "Models\\Usuario.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAcwCMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:47:10.086Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Permisos.cs",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\Permisos.cs",
+              "RelativeDocumentMoniker": "Models\\Permisos.cs",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Models\\Permisos.cs",
+              "RelativeToolTip": "Models\\Permisos.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAUwC4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T16:46:57.642Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "Delete.cshtml",
               "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\ArriendoAreaComuns\\Delete.cshtml",
               "RelativeDocumentMoniker": "Views\\ArriendoAreaComuns\\Delete.cshtml",
@@ -43,12 +249,11 @@
               "ViewState": "AgIAADMAAAAAAAAAAAAUwE4AAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-08T21:05:00.161Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 13,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\ArriendoAreaComuns\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\ArriendoAreaComuns\\Index.cshtml",
@@ -57,7 +262,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAKAAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-02T18:04:46.689Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]
