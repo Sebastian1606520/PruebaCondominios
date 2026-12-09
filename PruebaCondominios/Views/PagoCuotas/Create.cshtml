@@ -1,0 +1,200 @@
+@using PruebaCondominios.Common.Constants
+@model PruebaCondominios.Models.PagoCuota
+
+@{
+    ViewData["Title"] = "Registrar Pago de Cuota";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5"><i class="bi bi-cash-coin me-2"></i>Registrar Pago de Cuota</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4" role="alert"></div>
+
+                <!-- SELECTOR 1: CONDOMINIO -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">1. Condominio</label>
+                        <select id="selectCondominio" class="form-select" asp-items="ViewBag.IdCondominio">
+                            <option value="">-- Seleccione un condominio --</option>
+                        </select>
+                    </div>
+
+                    <!-- SELECTOR 2: DOMICILIO EN CASCADA -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">2. Departamento / Domicilio</label>
+                        <select id="selectDomicilio" class="form-select" disabled>
+                            <option value="">-- Seleccione un condominio primero --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SELECTOR 3 Y 4: CUOTA PENDIENTE Y CUENTA BANCARIA -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="IdCuota" class="form-label fw-semibold">3. Cuota Pendiente a Cancelar</label>
+                        <select asp-for="IdCuota" id="selectCuota" class="form-select" disabled>
+                            <option value="">-- Seleccione un departamento primero --</option>
+                        </select>
+                        <span asp-validation-for="IdCuota" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IdCuentaBancaria" class="form-label fw-semibold">4. Cuenta Bancaria Destino</label>
+                        <select asp-for="IdCuentaBancaria" id="selectCuentaBancaria" class="form-select" disabled>
+                            <option value="">-- Seleccione un condominio primero --</option>
+                        </select>
+                        <span asp-validation-for="IdCuentaBancaria" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- DETALLES DEL PAGO -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label asp-for="IdFormaPago" class="form-label fw-semibold">Forma de Pago</label>
+                        <select asp-for="IdFormaPago" class="form-select" asp-items="ViewBag.IdFormaPago">
+                            <option value="">-- Seleccione forma de pago --</option>
+                        </select>
+                        <span asp-validation-for="IdFormaPago" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="ValorPagado" class="form-label fw-semibold">Monto a Cancelar / Abonar ($)</label>
+                        <input asp-for="ValorPagado" id="inputValorPagado" type="number" step="0.01" min="0.01" class="form-control" placeholder="0.00" />
+                        <span asp-validation-for="ValorPagado" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="FechaPago" class="form-label fw-semibold">Fecha de Pago</label>
+                        <input asp-for="FechaPago" type="datetime-local" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                        <span asp-validation-for="FechaPago" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- REFERENCIA Y OBSERVACIÓN -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="Referencia" class="form-label fw-semibold">N° de Referencia / Transferencia / Depósito</label>
+                        <input asp-for="Referencia" class="form-control" placeholder="Ej. TRANS-0098412" />
+                        <span asp-validation-for="Referencia" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Observacion" class="form-label fw-semibold">Observaciones</label>
+                        <input asp-for="Observacion" class="form-control" placeholder="Notas adicionales del cobro" />
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 pt-3 border-top">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle me-1"></i> Registrar Pago
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const selectCondominio = document.getElementById('selectCondominio');
+            const selectDomicilio = document.getElementById('selectDomicilio');
+            const selectCuota = document.getElementById('selectCuota');
+            const selectCuentaBancaria = document.getElementById('selectCuentaBancaria');
+            const inputValorPagado = document.getElementById('inputValorPagado');
+
+            let listaCuotasCache = [];
+
+            // 1. Al cambiar Condominio -> Cargar Domicilios y Cuentas Bancarias
+            selectCondominio.addEventListener('change', async function () {
+                const idCondominio = this.value;
+
+                selectDomicilio.innerHTML = '<option value="">-- Seleccione un departamento --</option>';
+                selectCuota.innerHTML = '<option value="">-- Seleccione un departamento primero --</option>';
+                selectCuentaBancaria.innerHTML = '<option value="">-- Cargando cuentas... --</option>';
+
+                selectDomicilio.disabled = true;
+                selectCuota.disabled = true;
+                selectCuentaBancaria.disabled = true;
+
+                if (!idCondominio) return;
+
+                // Cargar Domicilios
+                fetch(`@Url.Action("ObtenerDomiciliosPorCondominio", "PagoCuotas")?idCondominio=${idCondominio}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        selectDomicilio.innerHTML = '<option value="">-- Seleccione un departamento --</option>';
+                        data.forEach(d => {
+                            const opt = document.createElement('option');
+                            opt.value = d.idDomicilio;
+                            opt.textContent = d.descripcion;
+                            selectDomicilio.appendChild(opt);
+                        });
+                        selectDomicilio.disabled = false;
+                    });
+
+                // Cargar Cuentas Bancarias
+                fetch(`@Url.Action("ObtenerCuentasBancariasPorCondominio", "PagoCuotas")?idCondominio=${idCondominio}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        selectCuentaBancaria.innerHTML = '<option value="">-- Seleccione cuenta bancaria --</option>';
+                        data.forEach(cb => {
+                            const opt = document.createElement('option');
+                            opt.value = cb.idCuentaBancaria;
+                            opt.textContent = cb.descripcion;
+                            selectCuentaBancaria.appendChild(opt);
+                        });
+                        selectCuentaBancaria.disabled = false;
+                    });
+            });
+
+            // 2. Al cambiar Domicilio -> Cargar Cuotas Pendientes
+            selectDomicilio.addEventListener('change', function () {
+                const idDomicilio = this.value;
+                selectCuota.innerHTML = '<option value="">-- Cargando cuotas pendientes... --</option>';
+                selectCuota.disabled = true;
+
+                if (!idDomicilio) return;
+
+                fetch(`@Url.Action("ObtenerCuotasPendientesPorDomicilio", "PagoCuotas")?idDomicilio=${idDomicilio}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        listaCuotasCache = data;
+                        selectCuota.innerHTML = '<option value="">-- Seleccione la cuota a pagar --</option>';
+
+                        if (data.length === 0) {
+                            selectCuota.innerHTML = '<option value="">(El departamento no tiene cuotas pendientes)</option>';
+                        } else {
+                            data.forEach(c => {
+                                const opt = document.createElement('option');
+                                opt.value = c.idCuota;
+                                opt.textContent = c.descripcion;
+                                selectCuota.appendChild(opt);
+                            });
+                            selectCuota.disabled = false;
+                        }
+                    });
+            });
+
+            // 3. Al seleccionar Cuota -> Autocompletar el saldo a pagar en el input
+            selectCuota.addEventListener('change', function () {
+                const idCuota = parseInt(this.value);
+                const cuotaSel = listaCuotasCache.find(c => c.idCuota === idCuota);
+                if (cuotaSel) {
+                    inputValorPagado.value = cuotaSel.saldo.toFixed(2);
+                }
+            });
+        });
+    </script>
+}

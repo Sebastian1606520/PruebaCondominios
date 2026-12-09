@@ -1,0 +1,117 @@
+@model IEnumerable<PruebaCondominios.Models.TipoHabitante>
+
+@{
+    ViewData["Title"] = "Tipos de Habitante";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>Gestión de Tipos de Habitante</h1>
+
+            <p class="text-muted">
+                Administración de los tipos de habitantes registrados.
+            </p>
+        </div>
+
+        <a asp-controller="TiposHabitante"
+           asp-action="Create"
+           class="btn btn-primary">
+            Crear Nuevo
+        </a>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    No existen tipos de habitante registrados.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-striped table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Acciones</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var tipo in Model)
+                            {
+                                <tr>
+
+                                    <!-- ID -->
+                                    <td>
+                                        <strong>
+                                            @tipo.IdTipoHabitante
+                                        </strong>
+                                    </td>
+
+                                    <!-- NOMBRE -->
+                                    <td>
+                                        @tipo.Nombre
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td>
+
+                                        <div class="btn-group"
+                                             role="group">
+
+                                            <a asp-controller="TiposHabitante"
+                                               asp-action="Details"
+                                               asp-route-idtipohabitante="@tipo.IdTipoHabitante"
+                                               class="btn btn-info btn-sm">
+                                                Ver
+                                            </a>
+
+                                            <a asp-controller="TiposHabitante"
+                                               asp-action="Edit"
+                                               asp-route-idtipohabitante="@tipo.IdTipoHabitante"
+                                               class="btn btn-warning btn-sm">
+                                                Editar
+                                            </a>
+
+                                            <a asp-controller="TiposHabitante"
+                                               asp-action="Delete"
+                                               asp-route-idtipohabitante="@tipo.IdTipoHabitante"
+                                               class="btn btn-danger btn-sm">
+                                                Eliminar
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

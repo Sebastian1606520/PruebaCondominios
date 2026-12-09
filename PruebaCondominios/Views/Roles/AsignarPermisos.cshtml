@@ -1,0 +1,241 @@
+﻿@using PruebaCondominios.Models
+@model PruebaCondominios.Models.Rol
+
+@{
+    ViewData["Title"] = "Asignar Permisos";
+
+    var permisosPadre =
+        ViewBag.PermisosPadre as List<Permiso>
+        ?? new List<Permiso>();
+
+    var permisosHijos =
+        ViewBag.PermisosHijos as List<Permiso>
+        ?? new List<Permiso>();
+
+    var permisosAsignados =
+        ViewBag.PermisosAsignados as List<int>
+        ?? new List<int>();
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <!-- ENCABEZADO -->
+        <div class="card-header bg-dark text-white">
+
+            <h4 class="mb-0">
+
+                <i class="bi bi-shield-check me-2"></i>
+
+                Asignar Permisos
+
+            </h4>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <!-- INFORMACIÓN DEL ROL -->
+
+            <div class="alert alert-info">
+
+                <strong>Rol:</strong>
+
+                @Model.Nombre
+
+                @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+                {
+                    <br />
+
+                    <strong>Descripción:</strong>
+
+                    @Model.Descripcion
+                }
+
+            </div>
+
+
+            <form asp-action="AsignarPermisos"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="idrol"
+                       value="@Model.IdRol" />
+
+
+                <!-- ================================================= -->
+                <!-- PERMISOS -->
+                <!-- ================================================= -->
+
+                <h5 class="fw-bold mb-3">
+
+                    <i class="bi bi-list-check me-2"></i>
+
+                    Permisos disponibles
+
+                </h5>
+
+
+                @if (!permisosPadre.Any())
+                {
+                    <div class="alert alert-warning">
+
+                        No existen permisos activos registrados.
+
+                    </div>
+                }
+                else
+                {
+
+                    foreach (var padre in permisosPadre)
+                    {
+                        var hijos = permisosHijos
+                            .Where(p =>
+                                p.IdPermisoPadre ==
+                                padre.IdPermiso)
+                            .OrderBy(p => p.Orden)
+                            .ThenBy(p => p.Nombre)
+                            .ToList();
+
+
+                        <div class="card mb-3 border">
+
+                            <!-- ================================================= -->
+                            <!-- PERMISO PADRE -->
+                            <!-- ================================================= -->
+
+                            <div class="card-header bg-light">
+
+                                <div class="form-check">
+
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           name="permisosSeleccionados"
+                                           value="@padre.IdPermiso"
+                                           id="permiso-@padre.IdPermiso"
+                                    @(permisosAsignados.Contains(padre.IdPermiso)
+                                        ? "checked"
+                                        : "") />
+
+                                    <label class="form-check-label fw-bold"
+                                           for="permiso-@padre.IdPermiso">
+
+                                        @if (!string.IsNullOrWhiteSpace(padre.Icono))
+                                        {
+                                            <i class="@padre.Icono me-2"></i>
+                                        }
+
+                                        @padre.Nombre
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ================================================= -->
+                            <!-- PERMISOS HIJOS -->
+                            <!-- ================================================= -->
+                            @if (hijos.Any())
+                            {
+                                <div class="card-body">
+
+                                    <div class="row">
+
+                                        @foreach (var hijo in hijos)
+                                        {
+
+                                            <div class="col-md-6 col-lg-4 mb-2">
+
+                                                <div class="form-check">
+
+                                                    <input class="form-check-input"
+                                                           type="checkbox"
+                                                           name="permisosSeleccionados"
+                                                           value="@hijo.IdPermiso"
+                                                           id="permiso-@hijo.IdPermiso"
+                                                    @(permisosAsignados.Contains(hijo.IdPermiso)
+                                                        ? "checked"
+                                                        : "") />
+
+                                                    <label class="form-check-label"
+                                                           for="permiso-@hijo.IdPermiso">
+
+                                                        @if (!string.IsNullOrWhiteSpace(hijo.Icono))
+                                                        {
+                                                            <i class="@hijo.Icono me-1"></i>
+                                                        }
+
+                                                        @hijo.Nombre
+
+                                                    </label>
+
+                                                </div>
+
+                                            </div>
+
+                                        }
+
+                                    </div>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-body">
+
+                                    <span class="text-muted">
+
+                                        Este módulo todavía no tiene
+                                        permisos hijos.
+
+                                    </span>
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+                }
+
+
+                <!-- ================================================= -->
+                <!-- BOTONES -->
+                <!-- ================================================= -->
+
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-save me-1"></i>
+
+                        Guardar permisos
+
+                    </button>
+
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+
+                        <i class="bi bi-arrow-left me-1"></i>
+
+                        Cancelar
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

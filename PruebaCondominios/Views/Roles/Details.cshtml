@@ -1,0 +1,75 @@
+@model PruebaCondominios.Models.Rol
+
+@{
+    ViewData["Title"] = "Detalle del Rol";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5">
+                <i class="bi bi-shield-check me-2"></i>Detalle del Rol
+            </h4>
+        </div>
+
+        <div class="card-body p-4">
+            <dl class="row mb-4">
+                <dt class="col-sm-3 fw-semibold text-secondary">Nombre del Rol</dt>
+                <dd class="col-sm-9 fw-bold">@Model.Nombre</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Descripción</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+                    {
+                        @Model.Descripcion
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sin descripción</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Usuarios Asignados</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-secondary">@(Model.UsuariosRoles?.Count ?? 0)</span>
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Permisos Asignados</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-dark">@(Model.RolesPermisos?.Count ?? 0)</span>
+                </dd>
+            </dl>
+
+            <h6 class="fw-bold mb-3">Permisos Habilitados</h6>
+            @if (Model.RolesPermisos != null && Model.RolesPermisos.Any(rp => rp.Permiso != null))
+            {
+                <div class="mb-4">
+                    @foreach (var rp in Model.RolesPermisos.Where(rp => rp.Permiso != null))
+                    {
+                        <span class="badge bg-light text-dark border me-1 mb-1">
+                            @(rp.Permiso!.Etiqueta ?? rp.Permiso.Nombre)
+                        </span>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light border text-muted mb-4">
+                    Este rol no tiene permisos asignados actualmente.
+                </div>
+            }
+
+            <div class="d-flex gap-2 pt-3 border-top">
+                <a asp-action="Edit" asp-route-idrol="@Model.IdRol" class="btn btn-warning">
+                    <i class="bi bi-pencil-square me-1"></i> Editar
+                </a>
+                <a asp-action="AsignarPermisos" asp-route-idrol="@Model.IdRol" class="btn btn-outline-dark">
+                    <i class="bi bi-key me-1"></i> Permisos
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Regresar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

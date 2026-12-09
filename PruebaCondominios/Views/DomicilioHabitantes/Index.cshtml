@@ -1,0 +1,181 @@
+@model IEnumerable<PruebaCondominios.Models.DomicilioHabitantes>
+
+@{
+    ViewData["Title"] = "Domicilios y Habitantes";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Domicilios y Habitantes</h2>
+            <p class="text-muted mb-0">
+                Administración de los habitantes asociados a cada domicilio.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Nueva Asignación
+        </a>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Asignaciones registradas</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Domicilio</th>
+                                <th>Habitante</th>
+                                <th class="text-center">Titular</th>
+                                <th class="text-center">Total de habitantes</th>
+                                <th>Fecha de registro</th>
+                                <th>Estado de ocupación</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center" style="min-width: 230px;">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <!-- DOMICILIO -->
+                                    <td>
+                                        @if (item.Domicilio != null)
+                                        {
+                                            <strong>@item.Domicilio.ToString()</strong>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Domicilio no disponible
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- HABITANTE -->
+                                    <td>
+                                        @if (item.Habitante != null)
+                                        {
+                                            @item.Habitante.ToString()
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Habitante no disponible
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- TITULAR -->
+                                    <td class="text-center">
+                                        @if (item.EsTitular)
+                                        {
+                                            <span class="badge bg-primary">Sí</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">No</span>
+                                        }
+                                    </td>
+
+                                    <!-- TOTAL DE HABITANTES -->
+                                    <td class="text-center">
+                                        <span class="badge bg-info text-dark">
+                                            @item.TotalHabitantes
+                                        </span>
+                                    </td>
+
+                                    <!-- FECHA DE REGISTRO -->
+                                    <td>
+                                        @item.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <!-- ESTADO DE OCUPACIÓN -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.EstadoOcupacion))
+                                        {
+                                            <span class="badge bg-info text-dark">
+                                                @item.EstadoOcupacion
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Sin especificar
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- ESTADO DEL REGISTRO -->
+                                    <td class="text-center">
+                                        @if (item.Estado == "ACT")
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else if (item.Estado == "INA")
+                                        {
+                                            <span class="badge bg-secondary">Inactivo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @item.Estado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center text-nowrap">
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.IdDomicilioHabitante"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdDomicilioHabitante"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.IdDomicilioHabitante"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-house-door fs-1 d-block mb-2"></i>
+                    No existen asignaciones de domicilios y habitantes registradas.
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

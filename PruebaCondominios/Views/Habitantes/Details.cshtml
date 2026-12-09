@@ -1,0 +1,168 @@
+@model PruebaCondominios.Models.Habitante
+
+@{
+    ViewData["Title"] = "Detalles del Habitante";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="mb-1">Detalles del Habitante</h1>
+
+            <p class="text-muted mb-0">
+                Información del habitante seleccionado.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Información del habitante -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                Información del Habitante
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <!-- Cédula -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Cedula)
+                </dt>
+
+                <dd class="col-sm-9">
+                    <strong>@Html.DisplayFor(model => model.Cedula)</strong>
+                </dd>
+
+
+                <!-- Nombres -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Nombres)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Nombres)
+                </dd>
+
+
+                <!-- Apellidos -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Apellidos)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Apellidos)
+                </dd>
+
+
+                <!-- Teléfono -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Telefono)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.Telefono))
+                    {
+                        @Model.Telefono
+                    }
+                    else
+                    {
+                        <span class="text-muted">
+                            Sin información
+                        </span>
+                    }
+                </dd>
+
+
+                <!-- Email -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Email)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.Email))
+                    {
+                        @Model.Email
+                    }
+                    else
+                    {
+                        <span class="text-muted">
+                            Sin información
+                        </span>
+                    }
+                </dd>
+
+
+                <!-- Tipo de Habitante -->
+                <dt class="col-sm-3">
+                    Tipo de Habitante
+                </dt>
+
+                <dd class="col-sm-9">
+
+                    @if (Model.TipoHabitante != null)
+                    {
+                        @Model.TipoHabitante.Nombre
+                    }
+                    else
+                    {
+                        <span class="text-muted">
+                            Sin información
+                        </span>
+                    }
+
+                </dd>
+
+
+                <!-- Titular del Contrato -->
+                <dt class="col-sm-3">
+                    Titular del Contrato
+                </dt>
+
+                <dd class="col-sm-9">
+
+                    @if (Model.EsTitularContrato)
+                    {
+                        <span class="badge bg-success">
+                            Sí
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            No
+                        </span>
+                    }
+
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <!-- Acciones -->
+        <div class="card-footer bg-light">
+
+            <a asp-action="Edit"
+               asp-route-idhabitante="@Model.IdHabitante"
+               class="btn btn-primary">
+                Editar
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Volver a la lista
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

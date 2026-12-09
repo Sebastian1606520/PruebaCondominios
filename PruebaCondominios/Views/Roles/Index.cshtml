@@ -1,0 +1,256 @@
+@model IEnumerable<PruebaCondominios.Models.Rol>
+
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-shield-lock me-2"></i>
+                Gestión de Roles
+            </h2>
+
+            <p class="text-muted mb-0">
+                Administración de los roles y sus permisos dentro del sistema
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i>
+            Nuevo Rol
+        </a>
+    </div>
+
+    <!-- TARJETA PRINCIPAL -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-list-ul me-2"></i>
+                Roles registrados
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    No existen roles activos registrados.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Rol</th>
+                                <th>Descripción</th>
+                                <th class="text-center">Usuarios</th>
+                                <th class="text-center">Permisos</th>
+                                <th class="text-center" style="width: 360px;">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <!-- ROL -->
+                                    <td>
+                                        <strong>@item.Nombre</strong>
+                                    </td>
+
+                                    <!-- DESCRIPCIÓN -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.Descripcion))
+                                        {
+                                            @item.Descripcion
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Sin descripción
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- USUARIOS -->
+                                    <td class="text-center">
+                                        <span class="badge bg-primary">
+                                            @(item.UsuariosRoles?.Count ?? 0)
+                                        </span>
+                                    </td>
+
+                                    <!-- PERMISOS -->
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary">
+                                            @(item.RolesPermisos?.Count ?? 0)
+                                        </span>
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center">
+
+                                        <a asp-action="Details"
+                                           asp-route-idrol="@item.IdRol"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-idrol="@item.IdRol"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="AsignarPermisos"
+                                           asp-route-idrol="@item.IdRol"
+                                           class="btn btn-sm btn-primary">
+                                            Permisos
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-idrol="@item.IdRol"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-secondary"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#info-@item.IdRol"
+                                                aria-expanded="false"
+                                                aria-controls="info-@item.IdRol">
+                                            Más
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- INFORMACIÓN DE AUDITORÍA -->
+                                <tr>
+                                    <td colspan="5" class="p-0 border-0">
+                                        <div class="collapse" id="info-@item.IdRol">
+
+                                            <div class="card card-body bg-light border-0 rounded-0">
+
+                                                <h6 class="fw-bold mb-3">
+                                                    <i class="bi bi-clock-history me-2"></i>
+                                                    Información de auditoría
+                                                </h6>
+
+                                                <div class="row">
+
+                                                    <!-- CREACIÓN -->
+                                                    <div class="col-md-6 mb-3">
+                                                        <strong>Fecha de creación</strong>
+                                                        <br />
+
+                                                        @if (item.FechaCreacion != null)
+                                                        {
+                                                            @item.FechaCreacion.Value.ToString("dd/MM/yyyy HH:mm")
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">No disponible</span>
+                                                        }
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <strong>Usuario que creó</strong>
+                                                        <br />
+
+                                                        @if (!string.IsNullOrWhiteSpace(item.NombreUsuarioCreacion))
+                                                        {
+                                                            @item.NombreUsuarioCreacion
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">No disponible</span>
+                                                        }
+                                                    </div>
+
+                                                    <!-- MODIFICACIÓN -->
+                                                    <div class="col-md-6 mb-3">
+                                                        <strong>Fecha de modificación</strong>
+                                                        <br />
+
+                                                        @if (item.FechaModificacion != null)
+                                                        {
+                                                            @item.FechaModificacion.Value.ToString("dd/MM/yyyy HH:mm")
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">Sin modificaciones</span>
+                                                        }
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <strong>Usuario que modificó</strong>
+                                                        <br />
+
+                                                        @if (!string.IsNullOrWhiteSpace(item.NombreUsuarioModificacion))
+                                                        {
+                                                            @item.NombreUsuarioModificacion
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">Sin modificaciones</span>
+                                                        }
+                                                    </div>
+
+                                                    <!-- ELIMINACIÓN -->
+                                                    <div class="col-md-6 mb-3">
+                                                        <strong>Fecha de eliminación</strong>
+                                                        <br />
+
+                                                        @if (item.FechaEliminacion != null)
+                                                        {
+                                                            @item.FechaEliminacion.Value.ToString("dd/MM/yyyy HH:mm")
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">No eliminado</span>
+                                                        }
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <strong>Usuario que eliminó</strong>
+                                                        <br />
+
+                                                        @if (!string.IsNullOrWhiteSpace(item.NombreUsuarioEliminacion))
+                                                        {
+                                                            @item.NombreUsuarioEliminacion
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">No eliminado</span>
+                                                        }
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

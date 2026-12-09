@@ -1,0 +1,108 @@
+@model PruebaCondominios.Models.Usuario
+
+@{
+    ViewData["Title"] = "Detalle del Usuario";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5">
+                <i class="bi bi-person-badge me-2"></i>Detalle de Usuario
+            </h4>
+        </div>
+
+        <div class="card-body p-4">
+            <!-- DATOS BÁSICOS -->
+            <dl class="row mb-4">
+                <dt class="col-sm-3 fw-semibold text-secondary">Nombre de Usuario</dt>
+                <dd class="col-sm-9 fw-bold text-dark">@Model.Username</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Nombre Completo</dt>
+                <dd class="col-sm-9">@Model.Nombre</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Correo Electrónico</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Estado del Sistema</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Estado == "ACT")
+                    {
+                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary"><i class="bi bi-x-circle me-1"></i>Inactivo</span>
+                    }
+                </dd>
+            </dl>
+
+            <!-- ROLES ASIGNADOS -->
+            <h6 class="fw-bold mb-3">Rol del Usuario</h6>
+            @if (Model.UsuariosRoles != null && Model.UsuariosRoles.Any())
+            {
+                <div class="mb-4">
+                    @foreach (var usuarioRol in Model.UsuariosRoles)
+                    {
+                        <span class="badge bg-primary fs-6 me-1">
+                            <i class="bi bi-shield-check me-1"></i>@(usuarioRol.Rol?.Nombre ?? "Sin nombre")
+                        </span>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light border text-muted mb-4">
+                    El usuario no tiene asignado ningún rol.
+                </div>
+            }
+
+            <!-- CONDOMINIOS ASIGNADOS -->
+            <h6 class="fw-bold mb-3">Condominios con Acceso</h6>
+            @if (Model.UsuariosRoles != null && Model.UsuariosRoles.Any(ur => ur.Rol != null && ur.Rol.Nombre.Equals("Administrador", StringComparison.OrdinalIgnoreCase)))
+            {
+                <div class="alert alert-info border-info mb-4">
+                    <i class="bi bi-globe me-2"></i><strong>Acceso Global:</strong> Este usuario posee el rol de <strong>Administrador</strong>, por lo que tiene acceso a todos los condominios del sistema.
+                </div>
+            }
+            else if (Model.UsuariosCondominios != null && Model.UsuariosCondominios.Any())
+            {
+                <div class="table-responsive mb-4">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Condominio</th>
+                                <th>RUC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var uc in Model.UsuariosCondominios)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@(uc.Condominio?.Nombre ?? "N/A")</td>
+                                    <td>@(uc.Condominio?.Ruc ?? "N/A")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light border text-muted mb-4">
+                    Este usuario no tiene condominios asignados.
+                </div>
+            }
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="d-flex gap-2 pt-3 border-top">
+                <a asp-action="Edit" asp-route-id="@Model.IdUsuario" class="btn btn-warning">
+                    <i class="bi bi-pencil-square me-1"></i> Editar
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Regresar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

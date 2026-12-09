@@ -1,0 +1,120 @@
+@model IEnumerable<PruebaCondominios.Models.Bloque>
+
+@{
+    ViewData["Title"] = "Bloques";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Bloques</h2>
+            <p class="text-muted mb-0">
+                Administración de los bloques registrados.
+            </p>
+        </div>
+
+        <a asp-controller="Bloques"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Bloque
+        </a>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Bloques registrados</h5>
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th class="text-center">Pisos</th>
+                                <th class="text-center">Departamentos</th>
+                                <th>Fecha de Registro</th>
+                                <th>Condominio</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center" style="min-width: 230px;">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var bloque in Model)
+                            {
+                                <tr>
+                                    <td><strong>@bloque.Nombre</strong></td>
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(bloque.Descripcion))
+                                        {
+                                            @bloque.Descripcion
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin descripción</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">@bloque.NumeroPisos</td>
+                                    <td class="text-center">
+                                        @(bloque.NumeroDepartamentos?.ToString() ?? "No especificado")
+                                    </td>
+                                    <td>@bloque.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>
+                                        @if (bloque.Condominio != null)
+                                        {
+                                            @bloque.Condominio.Nombre
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin información</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success">Activo</span>
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <a asp-controller="Bloques"
+                                           asp-action="Details"
+                                           asp-route-idbloque="@bloque.IdBloque"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>
+                                        <a asp-controller="Bloques"
+                                           asp-action="Edit"
+                                           asp-route-idbloque="@bloque.IdBloque"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+                                        <a asp-controller="Bloques"
+                                           asp-action="Delete"
+                                           asp-route-idbloque="@bloque.IdBloque"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-buildings fs-1 d-block mb-2"></i>
+                    No existen bloques activos registrados.
+                </div>
+            }
+        </div>
+    </div>
+
+</div>

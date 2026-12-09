@@ -1,0 +1,66 @@
+@model PruebaCondominios.Models.TipoAreaComun
+
+@{
+    ViewData["Title"] = "Eliminar Tipo de Área Común";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <!-- ENCABEZADO -->
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-trash me-2"></i>
+                Eliminar Tipo de Área Común
+            </h4>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="card-body">
+
+            <div class="alert alert-warning mb-4">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                ¿Está seguro de que desea eliminar este tipo de área común?
+            </div>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Nombre</dt>
+                <dd class="col-sm-9"><strong>@Model.Nombre</strong></dd>
+
+                <dt class="col-sm-3">Descripción</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+                    {
+                        @Model.Descripcion
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sin descripción</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Áreas Relacionadas</dt>
+                <dd class="col-sm-9">@(Model.AreasComunes?.Count ?? 0)</dd>
+            </dl>
+
+            <form asp-action="Delete" asp-route-idtipoareacomun="@Model.IdTipoAreaComun" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="IdTipoAreaComun" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i> Eliminar
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,171 @@
+@model PruebaCondominios.Models.Bloque
+
+@{
+    ViewData["Title"] = "Nuevo Bloque";
+}
+
+<h1>Nuevo Bloque</h1>
+
+<h4>Información del Bloque</h4>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- CONDOMINIO -->
+            <!-- ================================================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="IdCondominio"
+                       class="control-label">
+                    Condominio
+                </label>
+
+                <select asp-for="IdCondominio"
+                        class="form-select"
+                        asp-items="ViewBag.Condominios">
+
+                    <option value="">
+                        -- Seleccione un condominio --
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="IdCondominio"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- NOMBRE -->
+            <!-- ================================================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="Nombre"
+                       class="control-label">
+                </label>
+
+                <input asp-for="Nombre"
+                       class="form-control" />
+
+                <span asp-validation-for="Nombre"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- DESCRIPCIÓN -->
+            <!-- ================================================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="Descripcion"
+                       class="control-label">
+                </label>
+
+                <input asp-for="Descripcion"
+                       class="form-control" />
+
+                <span asp-validation-for="Descripcion"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- NÚMERO DE PISOS -->
+            <!-- ================================================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="NumeroPisos"
+                       class="control-label">
+                </label>
+
+                <input asp-for="NumeroPisos"
+                       type="number"
+                       class="form-control"
+                       min="1"
+                       max="100" />
+
+                <span asp-validation-for="NumeroPisos"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- NÚMERO DE DEPARTAMENTOS -->
+            <!-- ================================================= -->
+
+            <div class="form-group mb-3">
+
+                <label asp-for="NumeroDepartamentos"
+                       class="control-label">
+                </label>
+
+                <input asp-for="NumeroDepartamentos"
+                       type="number"
+                       class="form-control"
+                       min="1"
+                       max="1000" />
+
+                <span asp-validation-for="NumeroDepartamentos"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- BOTONES -->
+            <!-- ================================================= -->
+
+            <div class="mt-4">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Crear Bloque
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial"
+        );
+    }
+
+}

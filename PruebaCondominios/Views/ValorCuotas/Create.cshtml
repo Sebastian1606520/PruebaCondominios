@@ -1,0 +1,62 @@
+@using PruebaCondominios.Common.Constants
+@model PruebaCondominios.Models.ValorCuota
+
+@{
+    ViewData["Title"] = "Registrar Valor de Cuota";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5"><i class="bi bi-tag me-2"></i>Registrar Tarifa / Concepto de Cuota</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4" role="alert"></div>
+
+                <!-- VALOR DE INICIO AUTOMÁTICO (HOY) -->
+                <input type="hidden" asp-for="FechaInicio" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                <input type="hidden" asp-for="Estado" value="@EstadosGlobales.Activo" />
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="IdCondominio" class="form-label fw-semibold">Condominio</label>
+                        <select asp-for="IdCondominio" class="form-select" asp-items="ViewBag.IdCondominio">
+                            <option value="">-- Seleccione un condominio --</option>
+                        </select>
+                        <span asp-validation-for="IdCondominio" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Valor" class="form-label fw-semibold">Valor Base ($)</label>
+                        <input asp-for="Valor" type="number" step="0.01" min="0.01" class="form-control" placeholder="Ej. 45.00" />
+                        <span asp-validation-for="Valor" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-12">
+                        <label asp-for="Descripcion" class="form-label fw-semibold">Descripción / Concepto del Rubro</label>
+                        <input asp-for="Descripcion" class="form-control" placeholder="Ej. Alícuota Ordinaria Mensual 2026, Multa por Inasistencia, Reserva de Área Común" />
+                        <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 pt-3 border-top">
+                    <button type="submit" class="btn btn-dark">
+                        <i class="bi bi-save me-1"></i> Guardar Tarifa
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Regresar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

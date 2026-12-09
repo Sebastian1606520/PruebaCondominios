@@ -1,0 +1,112 @@
+@using PruebaCondominios.Common.Constants
+@model IEnumerable<PruebaCondominios.Models.FormaPago>
+
+@{
+    ViewData["Title"] = "Formas de Pago";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Formas de Pago</h2>
+            <p class="text-muted mb-0">
+                Administración de las formas de pago del sistema
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Nueva Forma de Pago
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Formas de pago registradas</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Pagos asociados</th>
+                            <th class="text-center" style="min-width: 230px;">
+                                Acciones
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">
+                                    @item.Nombre
+                                </td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(item.Descripcion)
+                                        ? "Sin descripción"
+                                        : item.Descripcion)
+                                </td>
+
+                                <td>
+                                    @if (item.Estado == EstadosGlobales.Activo)
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else if (item.Estado == EstadosGlobales.Inactivo)
+                                    {
+                                        <span class="badge bg-secondary">Inactivo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            @item.Estado
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        @(item.PagosCuotas?.Count ?? 0)
+                                    </span>
+                                </td>
+
+                                <td class="text-center text-nowrap">
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.IdFormaPago"
+                                       class="btn btn-sm btn-info text-white">
+                                        Ver
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.IdFormaPago"
+                                       class="btn btn-sm btn-warning">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.IdFormaPago"
+                                       class="btn btn-sm btn-danger">
+                                        Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

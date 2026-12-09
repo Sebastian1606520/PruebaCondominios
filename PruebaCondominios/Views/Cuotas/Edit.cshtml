@@ -1,0 +1,118 @@
+@using PruebaCondominios.Common.Constants
+@model PruebaCondominios.Models.Cuota
+
+@{
+    ViewData["Title"] = "Editar Cuota";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5"><i class="bi bi-pencil-square me-2"></i>Editar Registro de Cuota</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4" role="alert"></div>
+                <input type="hidden" asp-for="IdCuota" />
+
+                <!-- Datos de Lectura de la Cuota -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Departamento (Domicilio)</label>
+                        <select asp-for="IdDomicilio" class="form-select" asp-items="ViewBag.IdDomicilio"></select>
+                        <span asp-validation-for="IdDomicilio" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Concepto / Tarifa</label>
+                        <select asp-for="IdValorCuota" class="form-select" asp-items="ViewBag.IdValorCuota"></select>
+                        <span asp-validation-for="IdValorCuota" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Periodo y Valores -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <label asp-for="Anio" class="form-label fw-semibold">Año</label>
+                        <input asp-for="Anio" class="form-control" type="number" />
+                        <span asp-validation-for="Anio" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Mes" class="form-label fw-semibold">Mes</label>
+                        <select asp-for="Mes" class="form-select">
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                        <span asp-validation-for="Mes" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Valor" class="form-label fw-semibold">Monto Total ($)</label>
+                        <input asp-for="Valor" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="Valor" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Saldo" class="form-label fw-semibold">Saldo Pendiente ($)</label>
+                        <input asp-for="Saldo" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="Saldo" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Control de Estados y Emisión -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label asp-for="FechaGeneracion" class="form-label fw-semibold">Fecha Emisión</label>
+                        <input asp-for="FechaGeneracion" class="form-control" type="date" />
+                        <span asp-validation-for="FechaGeneracion" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="EstadoCuota" class="form-label fw-semibold">Estado de Pago</label>
+                        <select asp-for="EstadoCuota" class="form-select">
+                            <option value="PENDIENTE">PENDIENTE</option>
+                            <option value="PAGADA">PAGADA</option>
+                            <option value="ANULADA">ANULADA</option>
+                        </select>
+                        <span asp-validation-for="EstadoCuota" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Estado" class="form-label fw-semibold">Estado de Registro</label>
+                        <select asp-for="Estado" class="form-select">
+                            <option value="@EstadosGlobales.Activo">Activo</option>
+                            <option value="@EstadosGlobales.Inactivo">Inactivo</option>
+                        </select>
+                        <span asp-validation-for="Estado" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 pt-3 border-top">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i> Guardar Cambios
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

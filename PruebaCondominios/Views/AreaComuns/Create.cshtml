@@ -1,0 +1,88 @@
+@using PruebaCondominios.Common.Extensions
+@model PruebaCondominios.Models.AreaComun
+
+@{
+    ViewData["Title"] = "Registrar Área Común";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5"><i class="bi bi-grid me-2"></i>Registrar Área Común</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4" role="alert"></div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="IdCondominio" class="form-label fw-semibold">Condominio</label>
+                        @if (User.TieneAccesoGlobal())
+                        {
+                            <select asp-for="IdCondominio" class="form-select" asp-items="ViewBag.IdCondominio" required>
+                                <option value="">-- Seleccione un condominio --</option>
+                            </select>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="IdCondominio" value="@ViewBag.IdCondominio" />
+                            <input type="text" class="form-control" value="@ViewBag.NombreCondominio" readonly />
+                        }
+                        <span asp-validation-for="IdCondominio" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IdTipoAreaComun" class="form-label fw-semibold">Tipo de Área Común</label>
+                        <select asp-for="IdTipoAreaComun" class="form-select" asp-items="ViewBag.IdTipoAreaComun" required>
+                            <option value="">-- Seleccione un tipo --</option>
+                        </select>
+                        <span asp-validation-for="IdTipoAreaComun" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Nombre" class="form-label fw-semibold">Nombre del Área</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ej. Cancha Sintética #1, Sala Social" required />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Tamaño" class="form-label fw-semibold">Tamaño (m²)</label>
+                        <input asp-for="Tamaño" type="number" step="0.01" min="0" class="form-control" placeholder="Ej. 120.50" required />
+                        <span asp-validation-for="Tamaño" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="PrecioHora" class="form-label fw-semibold">Precio / Hora ($)</label>
+                        <input asp-for="PrecioHora" type="number" step="0.01" min="0" class="form-control" placeholder="Ej. 12.00" required />
+                        <span asp-validation-for="PrecioHora" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-12">
+                        <label asp-for="Descripcion" class="form-label fw-semibold">Descripción / Ubicación Referencial</label>
+                        <input asp-for="Descripcion" class="form-control" placeholder="Ej. Ubicada entre el Bloque 1 y el ingreso principal." />
+                        <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 pt-3 border-top">
+                    <button type="submit" class="btn btn-dark">
+                        <i class="bi bi-save me-1"></i> Guardar Área Común
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Regresar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

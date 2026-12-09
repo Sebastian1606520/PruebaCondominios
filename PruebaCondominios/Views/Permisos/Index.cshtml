@@ -1,0 +1,314 @@
+@model IEnumerable<PruebaCondominios.Models.Permiso>
+
+@{
+    ViewData["Title"] = "Permisos";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Permisos</h2>
+            <p class="text-muted mb-0">
+                Administración de permisos, módulos y acciones del sistema
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Permiso
+        </a>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Permisos registrados</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Permiso</th>
+                            <th style="min-width: 220px;">Tipo / Jerarquía</th>
+                            <th>URL</th>
+                            <th class="text-center">Orden</th>
+                            <th class="text-center">Menú</th>
+                            <th class="text-center">Hijos</th>
+                            <th class="text-center" style="min-width: 300px;">
+                                Acciones
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <!-- PERMISO -->
+                                    <td>
+                                        <strong>@item.Nombre</strong>
+
+                                        @if (!string.IsNullOrWhiteSpace(item.Descripcion))
+                                        {
+                                            <br />
+                                            <small class="text-muted">
+                                                @item.Descripcion
+                                            </small>
+                                        }
+                                    </td>
+
+                                    <!-- TIPO / JERARQUÍA -->
+                                    <td>
+                                        @if (item.IdPermisoPadre == null)
+                                        {
+                                            <span class="badge bg-primary">
+                                                PADRE
+                                            </span>
+
+                                            <div class="text-muted small mt-2">
+                                                <i class="bi bi-folder-fill me-1"></i>
+                                                Módulo principal
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                HIJO
+                                            </span>
+
+                                            @if (item.PermisoPadre != null)
+                                            {
+                                                <div class="text-muted small mt-2">
+                                                    <i class="bi bi-arrow-up-circle me-1"></i>
+                                                    Padre:
+                                                    <strong>@item.PermisoPadre.Nombre</strong>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="text-danger small mt-2">
+                                                    Padre no disponible
+                                                </div>
+                                            }
+                                        }
+                                    </td>
+
+                                    <!-- URL -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.Url))
+                                        {
+                                            <code>@item.Url</code>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin URL</span>
+                                        }
+                                    </td>
+
+                                    <!-- ORDEN -->
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary">
+                                            @item.Orden
+                                        </span>
+                                    </td>
+
+                                    <!-- VISIBLE EN MENÚ -->
+                                    <td class="text-center">
+                                        @if (item.Visible)
+                                        {
+                                            <span class="badge bg-success">Sí</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">No</span>
+                                        }
+                                    </td>
+
+                                    <!-- HIJOS -->
+                                    <td class="text-center">
+                                        @if (item.PermisosHijos != null &&
+                                             item.PermisosHijos.Any())
+                                        {
+                                            <span class="badge bg-info text-dark">
+                                                @item.PermisosHijos.Count
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">0</span>
+                                        }
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center text-nowrap">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.IdPermiso"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdPermiso"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.IdPermiso"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-secondary"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#info-@item.IdPermiso"
+                                                aria-expanded="false"
+                                                aria-controls="info-@item.IdPermiso">
+                                            Más
+                                        </button>
+
+                                    </td>
+                                </tr>
+
+                                <!-- INFORMACIÓN ADICIONAL RELEVANTE -->
+                                <tr>
+                                    <td colspan="7" class="p-0 border-0">
+
+                                        <div class="collapse"
+                                             id="info-@item.IdPermiso">
+
+                                            <div class="card card-body bg-light border-0 rounded-0">
+
+                                                <h6 class="fw-bold mb-3">
+                                                    <i class="bi bi-info-circle me-1"></i>
+                                                    Información adicional
+                                                </h6>
+
+                                                <div class="row">
+
+                                                    <!-- ETIQUETA -->
+                                                    <div class="col-md-4 mb-3">
+                                                        <strong>Etiqueta en menú</strong>
+                                                        <br />
+
+                                                        @if (!string.IsNullOrWhiteSpace(item.Etiqueta))
+                                                        {
+                                                            @item.Etiqueta
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">Sin etiqueta</span>
+                                                        }
+                                                    </div>
+
+                                                    <!-- ICONO -->
+                                                    <div class="col-md-4 mb-3">
+                                                        <strong>Icono</strong>
+                                                        <br />
+
+                                                        @if (!string.IsNullOrWhiteSpace(item.Icono))
+                                                        {
+                                                            <i class="@item.Icono me-2"></i>
+                                                            <code>@item.Icono</code>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">Sin icono</span>
+                                                        }
+                                                    </div>
+
+                                                    <!-- PERMISO PADRE -->
+                                                    <div class="col-md-4 mb-3">
+                                                        <strong>Permiso padre</strong>
+                                                        <br />
+
+                                                        @if (item.PermisoPadre != null)
+                                                        {
+                                                            <span class="badge bg-primary mt-1">
+                                                                @item.PermisoPadre.Nombre
+                                                            </span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">Es permiso principal</span>
+                                                        }
+                                                    </div>
+
+                                                    <!-- ROLES ASIGNADOS -->
+                                                    <div class="col-md-4 mb-2">
+                                                        <strong>Roles asignados</strong>
+                                                        <br />
+
+                                                        <span class="badge bg-primary mt-1">
+                                                            @(item.RolesPermisos?.Count ?? 0)
+                                                        </span>
+                                                    </div>
+
+                                                    <!-- FECHA CREACIÓN -->
+                                                    <div class="col-md-4 mb-2">
+                                                        <strong>Fecha de creación</strong>
+                                                        <br />
+
+                                                        @if (item.FechaCreacion != null)
+                                                        {
+                                                            @item.FechaCreacion.Value.ToString("dd/MM/yyyy HH:mm")
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">No disponible</span>
+                                                        }
+                                                    </div>
+
+                                                    <!-- USUARIO CREACIÓN -->
+                                                    <div class="col-md-4 mb-2">
+                                                        <strong>Creado por</strong>
+                                                        <br />
+
+                                                        @if (!string.IsNullOrWhiteSpace(item.NombreUsuarioCreacion))
+                                                        {
+                                                            @item.NombreUsuarioCreacion
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="text-muted">No disponible</span>
+                                                        }
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="text-center text-muted py-4">
+                                    No existen permisos activos.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>

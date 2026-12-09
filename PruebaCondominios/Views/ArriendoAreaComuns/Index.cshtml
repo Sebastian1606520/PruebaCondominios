@@ -1,0 +1,161 @@
+@model IEnumerable<PruebaCondominios.Models.ArriendoAreaComun>
+
+@{
+    ViewData["Title"] = "Arriendos de Áreas Comunes";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-calendar-check me-2"></i>
+                Gestión de Arriendos de Áreas Comunes
+            </h2>
+            <p class="text-muted mb-0">
+                Control de reservas, uso e ingresos por áreas comunes
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-1"></i>
+            Nuevo Arriendo
+        </a>
+    </div>
+
+    <!-- TARJETA PRINCIPAL -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-list-ul me-2"></i>
+                Arriendos y reservas registradas
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Área Común</th>
+                                <th>Solicitante / Domicilio</th>
+                                <th>Fecha y Horario</th>
+                                <th class="text-end">Total ($)</th>
+                                <th class="text-center">Estado Reserva</th>
+                                <th class="text-center" style="width: 240px;">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <!-- ÁREA COMÚN -->
+                                    <td>
+                                        <strong>@(item.AreaComun != null ? item.AreaComun.Nombre : "No asignada")</strong>
+                                    </td>
+
+                                    <!-- DOMICILIO Y HABITANTE -->
+                                    <td>
+                                        @if (item.DomicilioHabitante != null && item.DomicilioHabitante.Habitante != null && item.DomicilioHabitante.Domicilio != null)
+                                        {
+                                            <span>
+                                                <strong>Dpto @item.DomicilioHabitante.Domicilio.Numero</strong> - @item.DomicilioHabitante.Habitante.Nombres @item.DomicilioHabitante.Habitante.Apellidos
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Residente no asignado</span>
+                                        }
+                                    </td>
+
+                                    <!-- FECHA Y HORAS -->
+                                    <td>
+                                        <div class="fw-semibold">@item.Fecha.ToString("dd/MM/yyyy")</div>
+                                        <small class="text-muted">
+                                            <i class="bi bi-clock me-1"></i>@item.HoraInicio.ToString(@"hh\:mm") a @item.HoraFin.ToString(@"hh\:mm")
+                                        </small>
+                                    </td>
+
+                                    <!-- MONTO TOTAL -->
+                                    <td class="text-end fw-bold text-success">
+                                        $@item.Total.ToString("N2")
+                                    </td>
+
+                                    <!-- ESTADO DE RESERVA -->
+                                    <td class="text-center">
+                                        @if (item.EstadoArriendo == "Reservado")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                <i class="bi bi-hourglass-split me-1"></i>Reservado
+                                            </span>
+                                        }
+                                        else if (item.EstadoArriendo == "Confirmado")
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="bi bi-check-circle me-1"></i>Confirmado
+                                            </span>
+                                        }
+                                        else if (item.EstadoArriendo == "Finalizado")
+                                        {
+                                            <span class="badge bg-secondary">Finalizado</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Cancelado</span>
+                                        }
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center text-nowrap">
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.IdArriendoAreaComun"
+                                           class="btn btn-sm btn-info text-white"
+                                           title="Ver detalles">
+                                            Ver
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdArriendoAreaComun"
+                                           class="btn btn-sm btn-warning"
+                                           title="Editar">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.IdArriendoAreaComun"
+                                           class="btn btn-sm btn-danger"
+                                           title="Eliminar">
+                                            Eliminar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    No existen arriendos de áreas comunes registrados.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

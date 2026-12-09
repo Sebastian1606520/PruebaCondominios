@@ -1,0 +1,177 @@
+@model IEnumerable<PruebaCondominios.Models.Habitante>
+
+@{
+    ViewData["Title"] = "Habitantes";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Habitantes</h2>
+
+            <p class="text-muted mb-0">
+                Administración de los habitantes registrados
+            </p>
+        </div>
+
+        <a asp-controller="Habitantes"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-person-plus"></i>
+            Nuevo Habitante
+        </a>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Habitantes registrados</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Cédula</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Teléfono</th>
+                                <th>Email</th>
+                                <th>Tipo de Habitante</th>
+                                <th class="text-center">Titular del Contrato</th>
+                                <th class="text-center" style="min-width: 230px;">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var habitante in Model)
+                            {
+                                <tr>
+
+                                    <!-- CÉDULA -->
+                                    <td>
+                                        <strong>@habitante.Cedula</strong>
+                                    </td>
+
+                                    <!-- NOMBRES -->
+                                    <td>
+                                        @habitante.Nombres
+                                    </td>
+
+                                    <!-- APELLIDOS -->
+                                    <td>
+                                        @habitante.Apellidos
+                                    </td>
+
+                                    <!-- TELÉFONO -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(habitante.Telefono))
+                                        {
+                                            @habitante.Telefono
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin información</span>
+                                        }
+                                    </td>
+
+                                    <!-- EMAIL -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(habitante.Email))
+                                        {
+                                            @habitante.Email
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin información</span>
+                                        }
+                                    </td>
+
+                                    <!-- TIPO DE HABITANTE -->
+                                    <td>
+                                        @if (habitante.TipoHabitante != null)
+                                        {
+                                            <span class="badge bg-primary">
+                                                @habitante.TipoHabitante.Nombre
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin información</span>
+                                        }
+                                    </td>
+
+                                    <!-- TITULAR DEL CONTRATO -->
+                                    <td class="text-center">
+                                        @if (habitante.EsTitularContrato)
+                                        {
+                                            <span class="badge bg-success">Sí</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">No</span>
+                                        }
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center text-nowrap">
+
+                                        <a asp-controller="Habitantes"
+                                           asp-action="Details"
+                                           asp-route-idhabitante="@habitante.IdHabitante"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>
+
+                                        <a asp-controller="Habitantes"
+                                           asp-action="Edit"
+                                           asp-route-idhabitante="@habitante.IdHabitante"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-controller="Habitantes"
+                                           asp-action="Delete"
+                                           asp-route-idhabitante="@habitante.IdHabitante"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-people fs-1 d-block mb-2"></i>
+                    No existen habitantes registrados.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

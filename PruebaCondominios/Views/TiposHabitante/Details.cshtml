@@ -1,0 +1,76 @@
+@model PruebaCondominios.Models.TipoHabitante
+
+@{
+    ViewData["Title"] = "Detalles del Tipo de Habitante";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="mb-1">Detalles del Tipo de Habitante</h1>
+
+            <p class="text-muted mb-0">
+                Información del tipo de habitante seleccionado.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Información del tipo de habitante -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                Información del Tipo de Habitante
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <!-- ID -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.IdTipoHabitante)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.IdTipoHabitante)
+                </dd>
+
+
+                <!-- Nombre -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Nombre)
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <!-- Acciones -->
+        <div class="card-footer bg-light">
+
+            <a asp-action="Edit"
+               asp-route-idtipohabitante="@Model.IdTipoHabitante"
+               class="btn btn-primary">
+                Editar
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Volver a la lista
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

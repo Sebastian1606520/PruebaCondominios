@@ -1,0 +1,78 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\views\\arriendoareacomuns\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:views\\arriendoareacomuns\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|c:\\users\\sebas\\onedrive\\desktop\\condomaster\\pruebacondominios (2)\\pruebacondominios\\views\\arriendoareacomuns\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C214781A-1AE6-E86F-A2C4-B7E1729A87B7}|PruebaCondominios.csproj|solutionrelative:views\\arriendoareacomuns\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{6d4078d1-5951-4ed1-ac0e-0a8099c1cce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\ArriendoAreaComuns\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\ArriendoAreaComuns\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\ArriendoAreaComuns\\Delete.cshtml",
+              "RelativeToolTip": "Views\\ArriendoAreaComuns\\Delete.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAUwE4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-08T21:05:00.161Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\ArriendoAreaComuns\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\ArriendoAreaComuns\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Sebas\\OneDrive\\Desktop\\CondoMaster\\PruebaCondominios (2)\\PruebaCondominios\\Views\\ArriendoAreaComuns\\Index.cshtml",
+              "RelativeToolTip": "Views\\ArriendoAreaComuns\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T18:04:46.689Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 120,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{a80febb4-e7e0-4147-b476-21aaf2453969}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

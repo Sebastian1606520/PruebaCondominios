@@ -1,0 +1,187 @@
+@using PruebaCondominios.Common.Constants
+@model PruebaCondominios.Models.Cuota
+
+@{
+    ViewData["Title"] = "Generar Cuota o Plan de Pagos";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5"><i class="bi bi-calculator me-2"></i>Generar Cuota o Plan de Pagos</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post" id="formEmision">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4" role="alert"></div>
+
+                <!-- VALORES DE AUDITORÍA AUTOMÁTICOS EN SERVIDOR -->
+                <input type="hidden" name="Anio" value="@DateTime.Now.Year" />
+                <input type="hidden" name="Mes" value="@DateTime.Now.Month" />
+
+                <!-- 1. UBICACIÓN -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">1. Condominio</label>
+                        <select id="selectCondominio" class="form-select" asp-items="ViewBag.IdCondominio" required>
+                            <option value="">-- Seleccione un condominio --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IdDomicilio" class="form-label fw-semibold">2. Departamento Ocupado / Domicilio</label>
+                        <select asp-for="IdDomicilio" id="selectDomicilio" class="form-select" required disabled>
+                            <option value="">-- Seleccione un condominio primero --</option>
+                        </select>
+                        <span asp-validation-for="IdDomicilio" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- 2. MONTO Y PLAZOS -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">3. Monto Total a Emitir ($)</label>
+                        <input type="number" id="inputMontoTotal" name="montoTotal" step="0.01" min="0.01" class="form-control" placeholder="Ej. 1500.00" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">4. Número de Cuotas (Meses)</label>
+                        <select id="selectNumeroCuotas" name="numeroCuotas" class="form-select" required>
+                            <option value="1">1 mes (Pago único)</option>
+                            <option value="3">3 meses</option>
+                            <option value="6">6 meses</option>
+                            <option value="9">9 meses</option>
+                            <option value="12">12 meses</option>
+                            <option value="18">18 meses</option>
+                            <option value="24">24 meses</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CONTENEDOR INDEPENDIENTE DE LA CALCULADORA -->
+                <div class="card border-0 bg-light mb-3 rounded-2">
+                    <div class="card-body py-3 px-3">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <small class="text-uppercase text-muted fw-bold d-block" style="font-size: 0.75rem;">Resumen del Plan de Pagos</small>
+                                <h6 class="mb-0 fw-bold text-dark" id="lblResumenCalculo">1 cuota de $0.00</h6>
+                            </div>
+                            <div>
+                                <span class="badge bg-warning text-dark px-3 py-2 fw-semibold">Estado: PENDIENTE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. CONCEPTO BASE -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-12">
+                        <label asp-for="IdValorCuota" class="form-label fw-semibold">5. Rubro o Concepto de Referencia</label>
+                        <select asp-for="IdValorCuota" id="selectValorCuota" class="form-select" asp-items="ViewBag.IdValorCuota" required>
+                            <option value="4">-- Convenio de Pago / Monto Libre --</option>
+                        </select>
+                        <span asp-validation-for="IdValorCuota" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- BOTONERA DE ACCIÓN -->
+                <div class="d-flex gap-2 pt-3 border-top">
+                    <button type="submit" class="btn btn-dark">
+                        <i class="bi bi-save me-1"></i> Generar Cuotas
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Regresar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const selectCondominio = document.getElementById('selectCondominio');
+            const selectDomicilio = document.getElementById('selectDomicilio');
+            const selectValorCuota = document.getElementById('selectValorCuota');
+            const inputMontoTotal = document.getElementById('inputMontoTotal');
+            const selectNumeroCuotas = document.getElementById('selectNumeroCuotas');
+            const lblResumenCalculo = document.getElementById('lblResumenCalculo');
+
+            const urlBase = '@Url.Action("ObtenerDomiciliosPorCondominio", "Cuotas")';
+
+            // 1. AJAX Cargar Domicilios Ocupados
+            selectCondominio.addEventListener('change', async function () {
+                const idCondominio = this.value;
+                selectDomicilio.innerHTML = '';
+
+                if (!idCondominio) {
+                    selectDomicilio.innerHTML = '<option value="">-- Seleccione un condominio primero --</option>';
+                    selectDomicilio.disabled = true;
+                    return;
+                }
+
+                selectDomicilio.innerHTML = '<option value="">Cargando departamentos ocupados...</option>';
+                selectDomicilio.disabled = true;
+
+                try {
+                    const response = await fetch(`${urlBase}?idCondominio=${encodeURIComponent(idCondominio)}`, {
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (!response.ok) throw new Error(`Error en servidor: ${response.status}`);
+
+                    const domicilios = await response.json();
+                    selectDomicilio.innerHTML = '<option value="">-- Seleccione un departamento --</option>';
+
+                    if (domicilios.length === 0) {
+                        selectDomicilio.innerHTML = '<option value="">(No hay departamentos ocupados en este condominio)</option>';
+                        selectDomicilio.disabled = true;
+                    } else {
+                        domicilios.forEach(item => {
+                            const option = document.createElement('option');
+                            option.value = item.idDomicilio;
+                            option.textContent = item.descripcion; // Muestra: "Dpto 101 - Bloque A (Carlos Perez)"
+                            selectDomicilio.appendChild(option);
+                        });
+                        selectDomicilio.disabled = false;
+                    }
+                } catch (error) {
+                    console.error("Error al cargar departamentos:", error);
+                    selectDomicilio.innerHTML = '<option value="">Error al cargar departamentos</option>';
+                    selectDomicilio.disabled = true;
+                }
+            });
+
+            // 2. Sugerencia si se cambia el combo de rubro
+            selectValorCuota.addEventListener('change', function () {
+                const textoSeleccionado = this.options[this.selectedIndex].text;
+                const matchMonto = textoSeleccionado.match(/\$(\d+(\.\d+)?)/);
+
+                if (matchMonto && matchMonto[1] && parseFloat(matchMonto[1]) > 0) {
+                    inputMontoTotal.value = parseFloat(matchMonto[1]).toFixed(2);
+                }
+                recalcularPlan();
+            });
+
+            // 3. ACTUALIZACIÓN DE CALCULADORA EN TIEMPO REAL
+            function recalcularPlan() {
+                const monto = parseFloat(inputMontoTotal.value) || 0;
+                const cuotas = parseInt(selectNumeroCuotas.value) || 1;
+
+                if (monto > 0) {
+                    const valorIndividual = (monto / cuotas).toFixed(2);
+                    lblResumenCalculo.textContent = `${cuotas} ${cuotas === 1 ? 'cuota' : 'cuotas de'} $${valorIndividual} / mes (Total: $${monto.toFixed(2)})`;
+                } else {
+                    lblResumenCalculo.textContent = "1 cuota de $0.00";
+                }
+            }
+
+            inputMontoTotal.addEventListener('input', recalcularPlan);
+            selectNumeroCuotas.addEventListener('change', recalcularPlan);
+        });
+    </script>
+}

@@ -1,0 +1,94 @@
+@model PruebaCondominios.Models.Banco
+
+@{
+    ViewData["Title"] = "Crear Banco";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <!-- ENCABEZADO EN NEGRO -->
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Crear Banco</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- NOMBRE DEL BANCO -->
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label fw-semibold">
+                        Nombre del Banco
+                    </label>
+
+                    <input asp-for="Nombre"
+                           class="form-control"
+                           placeholder="Ej. Banco Pichincha, Banco Guayaquil" />
+
+                    <span asp-validation-for="Nombre"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- CÓDIGO BANCARIO -->
+                <div class="mb-3">
+                    <label asp-for="Codigo" class="form-label fw-semibold">
+                        Código Bancario
+                    </label>
+
+                    <input asp-for="Codigo"
+                           class="form-control"
+                           placeholder="Ej. BP01, BGYE" />
+
+                    <span asp-validation-for="Codigo"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- ESTADO -->
+                <div class="mb-3">
+                    <label asp-for="Estado" class="form-label fw-semibold">
+                        Estado
+                    </label>
+
+                    <select asp-for="Estado" class="form-select">
+                        <option value="ACT">Activo</option>
+                        <option value="INA">Inactivo</option>
+                    </select>
+
+                    <span asp-validation-for="Estado"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-dark">
+                        <i class="bi bi-save me-1"></i>
+                        Guardar
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Regresar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

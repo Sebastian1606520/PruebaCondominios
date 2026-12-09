@@ -1,0 +1,56 @@
+@model PruebaCondominios.Models.ArriendoAreaComun
+
+@{
+    ViewData["Title"] = "Detalle del Arriendo";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0"><i class="bi bi-eye me-2"></i>Detalle de Reserva / Arriendo</h4>
+        </div>
+        <div class="card-body p-4">
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold text-secondary">Área Común</dt>
+                <dd class="col-sm-9 fw-bold">@(Model.AreaComun != null ? Model.AreaComun.Nombre : "N/A")</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Solicitante</dt>
+                <dd class="col-sm-9">@(Model.DomicilioHabitante != null ? Model.DomicilioHabitante.ToString() : "N/A")</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Fecha Reserva</dt>
+                <dd class="col-sm-9">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Horario</dt>
+                <dd class="col-sm-9">@Model.HoraInicio - @Model.HoraFin</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Precio / Hora</dt>
+                <dd class="col-sm-9">$@Model.PrecioHora.ToString("N2")</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Monto Total</dt>
+                <dd class="col-sm-9 text-success fw-bold">$@Model.Total.ToString("N2")</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Estado Arriendo</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-info text-dark">@Model.EstadoArriendo</span>
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Fecha Liberación</dt>
+                <dd class="col-sm-9">@(Model.FechaLiberacion.HasValue ? Model.FechaLiberacion.Value.ToString("dd/MM/yyyy HH:mm") : "No liberada")</dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Estado Registro</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-success">@Model.Estado</span>
+                </dd>
+            </dl>
+
+            <div class="d-flex gap-2 pt-3 border-top mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.IdArriendoAreaComun" class="btn btn-warning">
+                    <i class="bi bi-pencil-square me-1"></i> Editar
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Regresar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

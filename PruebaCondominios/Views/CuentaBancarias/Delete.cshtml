@@ -1,0 +1,42 @@
+@model PruebaCondominios.Models.CuentaBancaria
+
+@{
+    ViewData["Title"] = "Eliminar Cuenta";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0 border-danger">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">¿Estás seguro de que deseas eliminar esta cuenta bancaria?</h5>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                Esta acción no se puede deshacer. Si la cuenta contiene movimientos o pagos registrados, no podrá ser borrada físicamente por integridad referencial.
+            </div>
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3 text-muted">Condominio</dt>
+                <dd class="col-sm-9 fw-semibold">@(Model.Condominio?.Nombre ?? "No asignado")</dd>
+
+                <dt class="col-sm-3 text-muted">Banco</dt>
+                <dd class="col-sm-9 fw-semibold">@(Model.Banco?.Nombre ?? "No asignado")</dd>
+
+                <dt class="col-sm-3 text-muted">Número de Cuenta</dt>
+                <dd class="col-sm-9">@Model.NumeroCuenta</dd>
+
+                <dt class="col-sm-3 text-muted">Titular</dt>
+                <dd class="col-sm-9">@Model.TitularCuenta</dd>
+
+                <dt class="col-sm-3 text-muted">Estado</dt>
+                <dd class="col-sm-9">@Model.Estado</dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light d-flex justify-content-end gap-2">
+            <form asp-action="Delete" class="m-0">
+                <input type="hidden" asp-for="IdCuentaBancaria" />
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+            </form>
+        </div>
+    </div>
+</div>

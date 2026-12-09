@@ -1,0 +1,79 @@
+@model PruebaCondominios.Models.ArriendoAreaComun
+
+@{
+    ViewData["Title"] = "Anular Reserva";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <!-- ENCABEZADO -->
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-trash me-2"></i>
+                Anular Arriendo de Área Común
+            </h4>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="card-body">
+
+            <div class="alert alert-warning mb-4">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                ¿Está seguro de que desea anular la siguiente reserva de área común?
+            </div>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Área Común</dt>
+                <dd class="col-sm-9">
+                    <strong>@(Model.AreaComun != null ? Model.AreaComun.Nombre : "No asignada")</strong>
+                </dd>
+
+                <dt class="col-sm-3">Solicitante / Domicilio</dt>
+                <dd class="col-sm-9">
+                    @if (Model.DomicilioHabitante != null && Model.DomicilioHabitante.Habitante != null && Model.DomicilioHabitante.Domicilio != null)
+                    {
+                        <span>
+                            <strong>Dpto @Model.DomicilioHabitante.Domicilio.Numero</strong> - @Model.DomicilioHabitante.Habitante.Nombres @Model.DomicilioHabitante.Habitante.Apellidos
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Residente no asignado</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Fecha y Horario</dt>
+                <dd class="col-sm-9">
+                    @Model.Fecha.ToString("dd/MM/yyyy") (@Model.HoraInicio.ToString(@"hh\:mm") a @Model.HoraFin.ToString(@"hh\:mm"))
+                </dd>
+
+                <dt class="col-sm-3">Total</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-success fs-6">$@Model.Total.ToString("N2")</span>
+                </dd>
+            </dl>
+
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="IdArriendoAreaComun" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>
+                        Confirmar Anulación
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,172 @@
+@model IEnumerable<PruebaCondominios.Models.AreaComun>
+
+@{
+    ViewData["Title"] = "Áreas Comunes";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Áreas Comunes</h2>
+            <p class="text-muted mb-0">
+                Administración de las áreas comunes de los condominios
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Nueva Área Común
+        </a>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Áreas comunes registradas</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Condominio</th>
+                                <th>Tipo de Área</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Tamaño</th>
+                                <th>Precio / Hora</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center" style="min-width: 230px;">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <!-- CONDOMINIO -->
+                                    <td>
+                                        @if (item.Condominio != null)
+                                        {
+                                            <strong>@item.Condominio.Nombre</strong>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Sin condominio
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- TIPO DE ÁREA -->
+                                    <td>
+                                        @if (item.TipoAreaComun != null)
+                                        {
+                                            @item.TipoAreaComun.Nombre
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Sin tipo
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- NOMBRE -->
+                                    <td>
+                                        <strong>@item.Nombre</strong>
+                                    </td>
+
+                                    <!-- DESCRIPCIÓN -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.Descripcion))
+                                        {
+                                            @item.Descripcion
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Sin descripción
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- TAMAÑO -->
+                                    <td>
+                                        @item.Tamaño.ToString("N2") m²
+                                    </td>
+
+                                    <!-- PRECIO POR HORA -->
+                                    <td>
+                                        @item.PrecioHora.ToString("C2")
+                                    </td>
+
+                                    <!-- ESTADO -->
+                                    <td class="text-center">
+                                        @if (item.Estado == "ACT")
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else if (item.Estado == "INA")
+                                        {
+                                            <span class="badge bg-secondary">Inactivo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @item.Estado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center text-nowrap">
+                                        <a asp-action="Details"
+                                           asp-route-idareacomun="@item.IdAreaComun"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-idareacomun="@item.IdAreaComun"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-idareacomun="@item.IdAreaComun"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-building fs-1 d-block mb-2"></i>
+                    No existen áreas comunes registradas.
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

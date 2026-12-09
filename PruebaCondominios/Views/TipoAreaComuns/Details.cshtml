@@ -1,0 +1,77 @@
+@model PruebaCondominios.Models.TipoAreaComun
+
+@{
+    ViewData["Title"] = "Detalle del Tipo de Área Común";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <!-- ENCABEZADO -->
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-building me-2"></i>
+                Detalle del Tipo de Área Común
+            </h4>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="card-body">
+
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Nombre</dt>
+                <dd class="col-sm-9"><strong>@Model.Nombre</strong></dd>
+
+                <dt class="col-sm-3">Descripción</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+                    {
+                        @Model.Descripcion
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sin descripción</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Estado</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Estado == "ACT")
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else if (Model.Estado == "INA")
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">@Model.Estado</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Áreas Relacionadas</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-primary">@(Model.AreasComunes?.Count ?? 0)</span>
+                </dd>
+            </dl>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Edit"
+                   asp-route-idtipoareacomun="@Model.IdTipoAreaComun"
+                   class="btn btn-warning">
+                    <i class="bi bi-pencil-square me-1"></i> Editar
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Regresar
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,180 @@
+@using PruebaCondominios.Common.Constants
+@model IEnumerable<PruebaCondominios.Models.Condominio>
+
+@{
+    ViewData["Title"] = "Condominios";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Condominios</h2>
+
+            <p class="text-muted mb-0">
+                Administración de los condominios registrados.
+            </p>
+        </div>
+
+        <a asp-controller="Condominios"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Condominio
+        </a>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Condominios registrados</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Dirección</th>
+                                <th>Ciudad</th>
+                                <th>Provincia</th>
+                                <th>Teléfono</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center" style="min-width: 230px;">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var condominio in Model)
+                            {
+                                <tr>
+
+                                    <!-- NOMBRE -->
+                                    <td>
+                                        <strong>@condominio.Nombre</strong>
+                                    </td>
+
+                                    <!-- DIRECCIÓN -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(condominio.Direccion))
+                                        {
+                                            @condominio.Direccion
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin dirección</span>
+                                        }
+                                    </td>
+
+                                    <!-- CIUDAD -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(condominio.Ciudad))
+                                        {
+                                            @condominio.Ciudad
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin ciudad</span>
+                                        }
+                                    </td>
+
+                                    <!-- PROVINCIA -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(condominio.Provincia))
+                                        {
+                                            @condominio.Provincia
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin provincia</span>
+                                        }
+                                    </td>
+
+                                    <!-- TELÉFONO -->
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(condominio.Telefono))
+                                        {
+                                            @condominio.Telefono
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Sin teléfono</span>
+                                        }
+                                    </td>
+
+                                    <!-- ESTADO -->
+                                    <td class="text-center">
+                                        @if (condominio.Estado == EstadosGlobales.Activo)
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else if (condominio.Estado == EstadosGlobales.Inactivo)
+                                        {
+                                            <span class="badge bg-secondary">Inactivo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @condominio.Estado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center text-nowrap">
+
+                                        <a asp-controller="Condominios"
+                                           asp-action="Details"
+                                           asp-route-idcondominio="@condominio.IdCondominio"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>
+
+                                        <a asp-controller="Condominios"
+                                           asp-action="Edit"
+                                           asp-route-idcondominio="@condominio.IdCondominio"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-controller="Condominios"
+                                           asp-action="Delete"
+                                           asp-route-idcondominio="@condominio.IdCondominio"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    <i class="bi bi-buildings fs-1 d-block mb-2"></i>
+                    No existen condominios registrados.
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,118 @@
+@model PruebaCondominios.Models.Condominio
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="mb-1">Detalles del Condominio</h1>
+
+            <p class="text-muted mb-0">
+                Información del condominio seleccionado.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                Información del Bloque
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <!-- Nombre -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Nombre)
+                </dd>
+               
+                <dt class="col-sm-3">
+                        @Html.DisplayNameFor(model => model.Direccion)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Html.DisplayFor(model => model.Direccion)
+                    </dd>
+                
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Ciudad)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Ciudad)
+                </dd>
+                
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Provincia)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Provincia)
+                </dd>
+    
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Telefono)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Telefono)
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Email)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Email)
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Ruc)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Ruc)
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.FechaRegistro)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.FechaRegistro)
+                </dd>
+
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Estado)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Estado)
+                </dd>
+               
+
+                </dl>
+            <div class="card-footer bg-light">
+
+                <a asp-action="Edit"
+                   asp-route-idbloque="@Model.IdCondominio"
+                   class="btn btn-primary">
+                    Editar
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Volver a la lista
+                </a>
+
+            </div>
+
+            </div>
+</div>

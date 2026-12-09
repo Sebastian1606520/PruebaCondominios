@@ -1,0 +1,134 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model PruebaCondominios.Models.Permiso
+
+@{
+    ViewData["Title"] = "Editar Permiso";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0">
+
+        <!-- ENCABEZADO -->
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-pencil-square me-2"></i>
+                Editar Permiso
+            </h4>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                <input type="hidden" asp-for="IdPermiso" />
+
+                <!-- NOMBRE -->
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label fw-semibold">Nombre</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ej. Condominios" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <!-- ETIQUETA -->
+                <div class="mb-3">
+                    <label asp-for="Etiqueta" class="form-label fw-semibold">Etiqueta</label>
+                    <input asp-for="Etiqueta" class="form-control" placeholder="Ej. Condominios" />
+                    <span asp-validation-for="Etiqueta" class="text-danger"></span>
+                </div>
+
+                <!-- ICONO -->
+                <div class="mb-3">
+                    <label asp-for="Icono" class="form-label fw-semibold">Icono</label>
+                    <input asp-for="Icono" class="form-control" placeholder="Ej. bi bi-buildings" />
+                    <div class="form-text">Puede utilizar clases de Bootstrap Icons.</div>
+                    <span asp-validation-for="Icono" class="text-danger"></span>
+                </div>
+
+                <!-- DESCRIPCIÓN -->
+                <div class="mb-3">
+                    <label asp-for="Descripcion" class="form-label fw-semibold">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control" rows="3" placeholder="Descripción del permiso"></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <!-- URL -->
+                <div class="mb-3">
+                    <label asp-for="Url" class="form-label fw-semibold">URL</label>
+                    <input asp-for="Url" class="form-control" placeholder="Ej. /Condominios/Index o #" />
+                    <div class="form-text">Utilice <strong>#</strong> para permisos padre que solamente agrupan submenús.</div>
+                    <span asp-validation-for="Url" class="text-danger"></span>
+                </div>
+
+                <!-- ORDEN -->
+                <div class="mb-3">
+                    <label asp-for="Orden" class="form-label fw-semibold">Orden</label>
+                    <input asp-for="Orden" type="number" class="form-control" min="0" />
+                    <span asp-validation-for="Orden" class="text-danger"></span>
+                </div>
+
+                <!-- PERMISO PADRE (BLOQUEADO SI ES PADRE / TIENE HIJOS) -->
+                <div class="mb-3">
+                    <label asp-for="IdPermisoPadre" class="form-label fw-semibold">Permiso Padre</label>
+
+                    @if (ViewData["EsPadreConHijos"] != null && (bool)ViewData["EsPadreConHijos"])
+                    {
+                        <input type="hidden" asp-for="IdPermisoPadre" />
+                        <select class="form-select" disabled>
+                            <option value="">-- Ninguno (Permiso Principal con submódulos) --</option>
+                        </select>
+                        <div class="form-text text-warning">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Este permiso es un módulo principal y agrupa subpermisos, por lo que no puede convertirse en permiso hijo.
+                        </div>
+                    }
+                    else
+                    {
+                        <select asp-for="IdPermisoPadre" class="form-select" asp-items="ViewBag.IdPermisoPadre">
+                            <option value="">-- Ninguno (Es Permiso Padre) --</option>
+                        </select>
+                        <div class="form-text">
+                            Si no selecciona un padre, este permiso actuará como un módulo principal.
+                        </div>
+                    }
+
+                    <span asp-validation-for="IdPermisoPadre" class="text-danger"></span>
+                </div>
+
+                <!-- MOSTRAR EN EL MENÚ -->
+                <div class="form-check mb-4">
+                    <input asp-for="Visible" class="form-check-input" />
+                    <label asp-for="Visible" class="form-check-label fw-semibold">
+                        Mostrar en el menú
+                    </label>
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i> Guardar Cambios
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

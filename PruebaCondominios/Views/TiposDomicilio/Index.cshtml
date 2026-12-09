@@ -1,0 +1,140 @@
+@model IEnumerable<PruebaCondominios.Models.TipoDomicilio>
+
+@{
+    ViewData["Title"] = "Tipos de Domicilio";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="mb-1">Gestión de Tipos de Domicilio</h1>
+
+            <p class="text-muted mb-0">
+                Administración de los tipos de domicilio registrados.
+            </p>
+        </div>
+
+        <!-- Crear Nuevo -->
+        <a asp-controller="TiposDomicilio"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i>
+            Crear Nuevo
+        </a>
+
+    </div>
+
+    <!-- Tabla -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info mb-0">
+                    No existen tipos de domicilio registrados.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-dark">
+                            <tr>
+
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Nombre)
+                                </th>
+
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Descripcion)
+                                </th>
+
+                                <th>
+                                    @Html.DisplayNameFor(model => model.Estado)
+                                </th>
+
+                                <th class="text-center">
+                                    Acciones
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>@Html.DisplayFor(modelItem => item.Nombre)</strong>
+                                    </td>
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Descripcion)
+                                    </td>
+
+                                    <td>
+
+                                        <span class="badge bg-success">
+                                            Activo
+                                        </span>
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <div class="btn-group"
+                                             role="group">
+
+                                            <!-- Ver -->
+                                            <a asp-controller="TiposDomicilio"
+                                               asp-action="Details"
+                                               asp-route-id="@item.IdTipoDomicilio"
+                                               class="btn btn-info btn-sm">
+                                                Ver
+                                            </a>
+
+
+                                            <!-- Editar -->
+                                            <a asp-controller="TiposDomicilio"
+                                               asp-action="Edit"
+                                               asp-route-id="@item.IdTipoDomicilio"
+                                               class="btn btn-warning btn-sm">
+                                                Editar
+                                            </a>
+
+
+                                            <!-- Eliminar -->
+                                            <a asp-controller="TiposDomicilio"
+                                               asp-action="Delete"
+                                               asp-route-id="@item.IdTipoDomicilio"
+                                               class="btn btn-danger btn-sm">
+                                                Eliminar
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

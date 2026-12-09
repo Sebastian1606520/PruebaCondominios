@@ -1,0 +1,100 @@
+@model PruebaCondominios.Models.TipoDomicilio
+
+@{
+    ViewData["Title"] = "Detalles del Tipo de Domicilio";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="mb-1">Detalles del Tipo de Domicilio</h1>
+
+            <p class="text-muted mb-0">
+                Información del tipo de domicilio seleccionado.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Información -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                Información del Tipo de Domicilio
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <!-- Nombre -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Nombre)
+                </dd>
+
+
+                <!-- Descripción -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Descripcion)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Descripcion)
+                </dd>
+
+
+                <!-- Estado -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Estado)
+                </dt>
+
+                <dd class="col-sm-9">
+
+                    @if (Model.Estado == "Activo")
+                    {
+                        <span class="badge bg-success">
+                            Activo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            @Model.Estado
+                        </span>
+                    }
+
+                </dd>
+
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer bg-light">
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.IdTipoDomicilio"
+               class="btn btn-primary">
+                Editar
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Volver a la lista
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+

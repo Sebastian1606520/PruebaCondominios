@@ -1,0 +1,156 @@
+@model PruebaCondominios.Models.Bloque
+
+@{
+    ViewData["Title"] = "Detalles del Bloque";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="mb-1">Detalles del Bloque</h1>
+
+            <p class="text-muted mb-0">
+                Información del bloque seleccionado.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Información del bloque -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                Información del Bloque
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row mb-0">
+
+                <!-- Nombre -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Nombre)
+                </dd>
+
+
+                <!-- Descripción -->
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Descripcion)
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Descripcion)
+                </dd>
+
+
+                <!-- Número de pisos -->
+                <dt class="col-sm-3">
+                    Número de Pisos
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.NumeroPisos)
+                </dd>
+
+
+                <!-- Número de departamentos -->
+                <dt class="col-sm-3">
+                    Número de Departamentos
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.NumeroDepartamentos)
+                </dd>
+
+
+                <!-- Fecha de registro -->
+                <dt class="col-sm-3">
+                    Fecha de Registro
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                </dd>
+
+
+                <!-- Estado -->
+                <dt class="col-sm-3">
+                    Estado
+                </dt>
+
+                <dd class="col-sm-9">
+
+                    @if (Model.Estado == "ACT")
+                    {
+                        <span class="badge bg-success">
+                            Activo
+                        </span>
+                    }
+                    else if (Model.Estado == "INA")
+                    {
+                        <span class="badge bg-danger">
+                            Inactivo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            @Model.Estado
+                        </span>
+                    }
+
+                </dd>
+
+
+                <!-- Condominio -->
+                <dt class="col-sm-3">
+                    Condominio
+                </dt>
+
+                <dd class="col-sm-9">
+
+                    @if (Model.Condominio != null)
+                    {
+                        @Model.Condominio.Nombre
+                    }
+                    else
+                    {
+                        <span class="text-muted">
+                            Sin información
+                        </span>
+                    }
+
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <!-- Acciones -->
+        <div class="card-footer bg-light">
+
+            <a asp-action="Edit"
+               asp-route-idbloque="@Model.IdBloque"
+               class="btn btn-primary">
+                Editar
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Volver a la lista
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

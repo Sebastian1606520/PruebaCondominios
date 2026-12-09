@@ -1,0 +1,835 @@
+﻿@{
+    Layout = null;
+
+    bool esAdministrador = ViewBag.EsAdministrador == true;
+
+    ViewData["Title"] = esAdministrador
+        ? "Acceso Administrador"
+        : "Iniciar Sesión";
+}
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - PruebaCondominios
+    </title>
+
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+
+    <style>
+
+            /* =========================================================
+               COLORES DEL SISTEMA
+               ========================================================= */
+
+            :root {
+                --color-principal: #1f2937;
+                --color-secundario: #2563eb;
+                --color-exito: #198754;
+                --color-error: #dc3545;
+                --color-fondo: #f4f6f9;
+                --color-texto: #343a40;
+            }
+
+
+            /* =========================================================
+               CUERPO
+               ========================================================= */
+
+            body {
+                background-color: var(--color-fondo);
+                color: var(--color-texto);
+            }
+
+
+            /* =========================================================
+               CONTENEDOR
+               ========================================================= */
+
+            .login-container {
+                min-height: 100vh;
+            }
+
+
+            /* =========================================================
+               TARJETA
+               ========================================================= */
+
+            .login-card {
+                border-radius: 12px;
+                overflow: hidden;
+            }
+
+
+            /* =========================================================
+               CABECERA
+               ========================================================= */
+
+            .login-header {
+                background-color: var(--color-principal);
+            }
+
+
+            .login-header i {
+                font-size: 3rem;
+            }
+
+
+            /* =========================================================
+               PASOS
+               ========================================================= */
+
+            .step-title {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #6c757d;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+
+            /* =========================================================
+               PASO 2 OCULTO
+               ========================================================= */
+
+            #paso2 {
+                display: none;
+            }
+
+
+            /* =========================================================
+               MENSAJE DE ERROR
+               ========================================================= */
+
+            #mensajeVerificacion {
+                display: none;
+            }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container login-container d-flex align-items-center justify-content-center">
+
+        <div class="col-md-6 col-lg-4">
+
+
+            <!-- =====================================================
+             TARJETA LOGIN
+             ===================================================== -->
+
+            <div class="card shadow-sm border-0 login-card">
+
+
+                <!-- =================================================
+                 CABECERA
+                 ================================================= -->
+
+                <div class="login-header text-white text-center py-4">
+
+                    @if (esAdministrador)
+                    {
+                        <i class="bi bi-shield-lock"></i>
+
+                        <h4 class="mt-2 mb-0">
+                            Acceso Administrador
+                        </h4>
+                    }
+                    else
+                    {
+                        <i class="bi bi-person-circle"></i>
+
+                        <h4 class="mt-2 mb-0">
+                            Iniciar Sesión
+                        </h4>
+                    }
+
+                </div>
+
+
+                <!-- =================================================
+                 CUERPO
+                 ================================================= -->
+
+                <div class="card-body p-4">
+
+
+                    <!-- MENSAJE DE VERIFICACIÓN -->
+
+                    <div id="mensajeVerificacion"
+                         class="alert alert-danger">
+                    </div>
+
+
+                    <!-- ERRORES DEL SERVIDOR -->
+                    @if (ViewData.ModelState[""] != null &&
+                                         ViewData.ModelState[""].Errors.Count > 0)
+                    {
+                        <div class="alert alert-danger">
+
+                            @foreach (var error in
+                                ViewData.ModelState[""].Errors)
+                            {
+                                <div>
+                                    @error.ErrorMessage
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+
+                    <!-- =================================================
+                     FORMULARIO
+                     ================================================= -->
+
+                    <form asp-controller="Account"
+                          asp-action="@(esAdministrador ? "AdminLogin" : "Login")"
+                          method="post"
+                          id="loginForm">
+
+                        @Html.AntiForgeryToken()
+
+
+                        @if (!esAdministrador)
+                        {
+
+                            <!-- =========================================
+                             PASO 1
+                             ========================================= -->
+
+                            <div id="paso1">
+
+                                <div class="step-title mb-3">
+
+                                    Paso 1 de 2 - Verificación
+
+                                </div>
+
+
+                                <!-- USUARIO -->
+
+                                <div class="mb-3">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Usuario
+
+                                    </label>
+
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-person"></i>
+
+                                        </span>
+
+
+                                        <input type="text"
+                                               id="Username"
+                                               name="Username"
+                                               class="form-control"
+                                               placeholder="Ingrese su usuario"
+                                               autocomplete="username"
+                                               required />
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- CONTRASEÑA -->
+
+                                <div class="mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Contraseña
+
+                                    </label>
+
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-lock"></i>
+
+                                        </span>
+
+
+                                        <input type="password"
+                                               id="Password"
+                                               name="Password"
+                                               class="form-control"
+                                               placeholder="Ingrese la contraseña"
+                                               autocomplete="current-password"
+                                               required />
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- BOTÓN VERIFICAR -->
+
+                                <div class="d-grid">
+
+                                    <button type="button"
+                                            id="btnVerificar"
+                                            class="btn btn-primary btn-lg">
+
+                                        <i class="bi bi-shield-check"></i>
+
+                                        Verificar
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =========================================
+                             PASO 2
+                             ========================================= -->
+
+                            <div id="paso2">
+
+                                <div class="step-title mb-3">
+
+                                    Paso 2 de 2 - Selección de condominio
+
+                                </div>
+
+
+                                <!-- USUARIO VERIFICADO -->
+
+                                <div class="alert alert-success">
+
+                                    <i class="bi bi-check-circle"></i>
+
+                                    Usuario verificado correctamente.
+
+                                </div>
+
+
+                                <!-- CONDOMINIO -->
+
+                                <div class="mb-4">
+
+                                    <label class="form-label fw-semibold">
+
+                                        Condominio
+
+                                    </label>
+
+
+                                    <div class="input-group">
+
+                                        <span class="input-group-text">
+
+                                            <i class="bi bi-building"></i>
+
+                                        </span>
+
+
+                                        <select id="IdCondominio"
+                                                name="IdCondominio"
+                                                class="form-select"
+                                                required>
+
+                                            <option value="">
+
+                                                -- Seleccione un condominio --
+
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- BOTÓN INGRESAR -->
+
+                                <div class="d-grid">
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-lg">
+
+                                        <i class="bi bi-box-arrow-in-right"></i>
+
+                                        Ingresar
+
+                                    </button>
+
+                                </div>
+
+
+                                <!-- VOLVER -->
+
+                                <div class="text-center mt-3">
+
+                                    <button type="button"
+                                            id="btnRegresar"
+                                            class="btn btn-link text-decoration-none">
+
+                                        <i class="bi bi-arrow-left"></i>
+
+                                        Volver
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        }
+                        else
+                        {
+
+                            <!-- =========================================
+                             LOGIN ADMINISTRADOR
+                             ========================================= -->
+
+                            <div class="step-title mb-3">
+
+                                Acceso administrativo
+
+                            </div>
+
+
+                            <!-- USUARIO -->
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+
+                                    Usuario
+
+                                </label>
+
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-person"></i>
+
+                                    </span>
+
+
+                                    <input type="text"
+                                           name="Username"
+                                           class="form-control"
+                                           placeholder="Ingrese su usuario"
+                                           autocomplete="username"
+                                           required />
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CONTRASEÑA -->
+
+                            <div class="mb-4">
+
+                                <label class="form-label fw-semibold">
+
+                                    Contraseña
+
+                                </label>
+
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+
+                                        <i class="bi bi-lock"></i>
+
+                                    </span>
+
+
+                                    <input type="password"
+                                           name="Password"
+                                           class="form-control"
+                                           placeholder="Ingrese la contraseña"
+                                           autocomplete="current-password"
+                                           required />
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- INGRESAR -->
+
+                            <div class="d-grid">
+
+                                <button type="submit"
+                                        class="btn btn-dark btn-lg">
+
+                                    <i class="bi bi-shield-lock"></i>
+
+                                    Ingresar
+
+                                </button>
+
+                            </div>
+
+                        }
+
+
+                    </form>
+
+
+                    <!-- =================================================
+                     ACCESO ADMINISTRADOR / VOLVER
+                     ================================================= -->
+                    @if (!esAdministrador)
+                    {
+
+                        <div class="text-center mt-4 pt-3 border-top">
+
+                            <p class="text-muted mb-2">
+
+                                ¿Eres administrador?
+
+                            </p>
+
+
+                            <a asp-controller="Account"
+                               asp-action="AdminLogin"
+                               class="btn btn-outline-dark">
+
+                                <i class="bi bi-shield-lock"></i>
+
+                                Ingreso de administrador
+
+                            </a>
+
+                        </div>
+
+                    }
+                    else
+                    {
+
+                        <div class="text-center mt-4 pt-3 border-top">
+
+                            <a asp-controller="Account"
+                               asp-action="Login"
+                               class="text-decoration-none">
+
+                                <i class="bi bi-arrow-left"></i>
+
+                                Volver al ingreso normal
+
+                            </a>
+
+                        </div>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================================================
+     BOOTSTRAP
+     ============================================================= -->
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    @if (!esAdministrador)
+    {
+
+        <script>
+
+                // =============================================================
+                // ELEMENTOS
+                // =============================================================
+
+                const btnVerificar =
+                    document.getElementById("btnVerificar");
+
+                const btnRegresar =
+                    document.getElementById("btnRegresar");
+
+                const paso1 =
+                    document.getElementById("paso1");
+
+                const paso2 =
+                    document.getElementById("paso2");
+
+                const mensaje =
+                    document.getElementById("mensajeVerificacion");
+
+                const selectCondominio =
+                    document.getElementById("IdCondominio");
+
+
+                // =============================================================
+                // BOTÓN VERIFICAR
+                // =============================================================
+
+                btnVerificar.addEventListener(
+                    "click",
+                    async function() {
+
+                        const username =
+                            document
+                                .getElementById("Username")
+                                .value
+                                .trim();
+
+
+                        const password =
+                            document
+                                .getElementById("Password")
+                                .value;
+
+
+                        // Ocultar mensaje anterior
+
+                        mensaje.style.display = "none";
+
+
+                        // =====================================================
+                        // VALIDAR CAMPOS
+                        // =====================================================
+
+                        if (!username || !password) {
+
+                            mensaje.textContent =
+                                "Ingrese el usuario y la contraseña.";
+
+                            mensaje.style.display = "block";
+
+                            return;
+                        }
+
+
+                        // =====================================================
+                        // TOKEN ANTIFORGERY
+                        // =====================================================
+
+                        const token =
+                            document
+                                .querySelector(
+                                    'input[name="__RequestVerificationToken"]'
+                                )
+                                .value;
+
+
+                        // =====================================================
+                        // ESTADO BOTÓN
+                        // =====================================================
+
+                        btnVerificar.disabled = true;
+
+                        btnVerificar.innerHTML =
+                            '<span class="spinner-border spinner-border-sm me-2"></span>' +
+                            'Verificando...';
+
+
+                        try {
+
+                            // =================================================
+                            // CONSULTAR ENDPOINT
+                            // =================================================
+
+                            const response =
+                                await fetch(
+                                    '@Url.Action("TraerPermiso", "Account")',
+                                    {
+                                        method: "POST",
+
+                                        headers: {
+                                            "Content-Type":
+                                                "application/x-www-form-urlencoded"
+                                        },
+
+                                        body:
+                                            `Username=${encodeURIComponent(username)}` +
+                                            `&Password=${encodeURIComponent(password)}` +
+                                            `&__RequestVerificationToken=${encodeURIComponent(token)}`
+                                    }
+                                );
+
+
+                            // =================================================
+                            // RESPUESTA
+                            // =================================================
+
+                            const data =
+                                await response.json();
+
+
+                            // =================================================
+                            // ERROR
+                            // =================================================
+
+                            if (!data.success) {
+
+                                mensaje.textContent =
+                                    data.message;
+
+                                mensaje.style.display =
+                                    "block";
+
+
+                                btnVerificar.disabled =
+                                    false;
+
+
+                                btnVerificar.innerHTML =
+                                    '<i class="bi bi-shield-check"></i> Verificar';
+
+
+                                return;
+                            }
+
+
+                            // =================================================
+                            // LIMPIAR SELECT
+                            // =================================================
+
+                            selectCondominio.innerHTML =
+                                '<option value="">-- Seleccione un condominio --</option>';
+
+
+                            // =================================================
+                            // CARGAR CONDOMINIOS
+                            // =================================================
+
+                            data.condominios.forEach(
+                                function(condominio) {
+
+                                    const option =
+                                        document.createElement("option");
+
+
+                                    option.value =
+                                        condominio.id;
+
+
+                                    option.textContent =
+                                        condominio.nombre;
+
+
+                                    selectCondominio.appendChild(
+                                        option
+                                    );
+
+                                }
+                            );
+
+
+                            // =================================================
+                            // PASAR AL PASO 2
+                            // =================================================
+
+                            paso1.style.display =
+                                "none";
+
+
+                            paso2.style.display =
+                                "block";
+
+
+                        }
+                        catch (error) {
+
+                            console.error(error);
+
+
+                            mensaje.textContent =
+                                "Ocurrió un error al verificar el usuario.";
+
+
+                            mensaje.style.display =
+                                "block";
+
+
+                            btnVerificar.disabled =
+                                false;
+
+
+                            btnVerificar.innerHTML =
+                                '<i class="bi bi-shield-check"></i> Verificar';
+
+                        }
+
+                    }
+                );
+
+
+                // =============================================================
+                // VOLVER AL PASO 1
+                // =============================================================
+
+                if (btnRegresar) {
+
+                    btnRegresar.addEventListener(
+                        "click",
+                        function() {
+
+                            paso2.style.display =
+                                "none";
+
+
+                            paso1.style.display =
+                                "block";
+
+
+                            selectCondominio.value =
+                                "";
+
+                        }
+                    );
+
+                }
+
+        </script>
+
+    }
+
+</body>
+
+</html>

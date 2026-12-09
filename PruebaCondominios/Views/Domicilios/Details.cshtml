@@ -1,0 +1,118 @@
+@model PruebaCondominios.Models.Domicilios
+
+@{
+    ViewData["Title"] = "Detalle del Domicilio";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white py-3">
+            <h4 class="mb-0 fs-5">
+                <i class="bi bi-house-check me-2"></i>Detalle de Domicilio
+            </h4>
+        </div>
+
+        <div class="card-body p-4">
+            <dl class="row mb-4">
+                <dt class="col-sm-3 fw-semibold text-secondary">Condominio</dt>
+                <dd class="col-sm-9 fw-bold">
+                    @(Model.Bloque?.Condominio?.Nombre ?? "No asignado")
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Bloque</dt>
+                <dd class="col-sm-9">
+                    @(Model.Bloque?.Nombre ?? "Sin bloque")
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Tipo de Domicilio</dt>
+                <dd class="col-sm-9">
+                    @(Model.TipoDomicilio?.Nombre ?? "No especificado")
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Número / Identificador</dt>
+                <dd class="col-sm-9 fw-bold">
+                    @Model.Numero
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Piso</dt>
+                <dd class="col-sm-9">
+                    @Model.Piso
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Descripción</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+                    {
+                        @Model.Descripcion
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sin descripción</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold text-secondary">Estado de Ocupación</dt>
+                <dd class="col-sm-9">
+                    @if ((bool?)ViewBag.EstaOcupado == true)
+                    {
+                        <span class="badge bg-success">OCUPADO</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">LIBRE</span>
+                    }
+                </dd>
+            </dl>
+
+            <h6 class="fw-bold mb-3">Habitantes asignados al domicilio</h6>
+
+            @if (ViewBag.HabitantesActivos is IEnumerable<PruebaCondominios.Models.DomicilioHabitantes> asignaciones && asignaciones.Any())
+            {
+                <div class="table-responsive mb-4">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Habitante</th>
+                                <th>Cédula</th>
+                                <th>Tipo</th>
+                                <th class="text-center">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var dh in asignaciones)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">
+                                        @dh.Habitante?.Nombres @dh.Habitante?.Apellidos
+                                    </td>
+                                    <td>@dh.Habitante?.Cedula</td>
+                                    <td>@(dh.Habitante?.TipoHabitante?.Nombre ?? "Residente")</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success">Activo</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-light border text-muted mb-4">
+                    No existen habitantes activos vinculados a este domicilio.
+                </div>
+            }
+
+            <div class="d-flex gap-2 pt-3 border-top">
+                <a asp-action="Edit"
+                   asp-route-iddomicilio="@Model.IdDomicilio"
+                   class="btn btn-warning">
+                    <i class="bi bi-pencil-square me-1"></i> Editar
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Regresar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

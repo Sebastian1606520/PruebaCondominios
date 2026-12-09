@@ -1,0 +1,50 @@
+@model PruebaCondominios.Models.CuentaBancaria
+
+@{
+    ViewData["Title"] = "Detalle de Cuenta";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Información de la Cuenta Bancaria</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3 text-muted">Condominio</dt>
+                <dd class="col-sm-9 fw-semibold">@(Model.Condominio?.Nombre ?? "No asignado")</dd>
+
+                <dt class="col-sm-3 text-muted">Banco</dt>
+                <dd class="col-sm-9 fw-semibold">@(Model.Banco?.Nombre ?? "No asignado")</dd>
+
+                <dt class="col-sm-3 text-muted">Número de Cuenta</dt>
+                <dd class="col-sm-9">@Model.NumeroCuenta</dd>
+
+                <dt class="col-sm-3 text-muted">Tipo de Cuenta</dt>
+                <dd class="col-sm-9">@Model.TipoCuenta</dd>
+
+                <dt class="col-sm-3 text-muted">Titular</dt>
+                <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.TitularCuenta) ? "Sin titular" : Model.TitularCuenta)</dd>
+
+                <dt class="col-sm-3 text-muted">Saldo Inicial</dt>
+                <dd class="col-sm-9">$@Model.SaldoInicial.ToString("N2")</dd>
+
+                <dt class="col-sm-3 text-muted">Estado</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Estado == "ACT")
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-light d-flex justify-content-end gap-2">
+            <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+            <a asp-action="Edit" asp-route-id="@Model?.IdCuentaBancaria" class="btn btn-warning">Editar</a>
+        </div>
+    </div>
+</div>

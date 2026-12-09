@@ -1,0 +1,44 @@
+@model PruebaCondominios.Models.ValorCuota
+
+@{
+    ViewData["Title"] = "Eliminar Tarifa";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-danger border-0">
+        <div class="card-header bg-danger text-white py-3">
+            <h4 class="mb-0 fs-5"><i class="bi bi-exclamation-triangle me-2"></i>Confirmar Eliminación de Tarifa</h4>
+        </div>
+        <div class="card-body p-4">
+            <p class="text-muted">¿Está seguro de que desea eliminar esta tarifa del catálogo? Esta acción afectará la selección de futuras emisiones.</p>
+
+            <div class="p-3 bg-light rounded border mb-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Condominio:</dt>
+                    <dd class="col-sm-8 fw-bold">@(Model.Condominio?.Nombre ?? "Sin Condominio")</dd>
+
+                    <dt class="col-sm-4 text-muted">Concepto / Rubro:</dt>
+                    <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.Descripcion) ? "Alícuota Ordinaria" : Model.Descripcion)</dd>
+
+                    <dt class="col-sm-4 text-muted">Valor Base:</dt>
+                    <dd class="col-sm-8 fs-6 fw-bold text-success">@Model.Valor.ToString("C2")</dd>
+
+                    <dt class="col-sm-4 text-muted">Fecha de Registro:</dt>
+                    <dd class="col-sm-8">@Model.FechaInicio.ToString("dd/MM/yyyy")</dd>
+                </dl>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="IdValorCuota" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i> Confirmar Eliminación
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

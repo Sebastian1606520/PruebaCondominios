@@ -1,0 +1,173 @@
+@model IEnumerable<PruebaCondominios.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="container mt-4">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Usuarios</h2>
+            <p class="text-muted mb-0">
+                Administración de los usuarios del sistema
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-person-plus"></i>
+            Nuevo Usuario
+        </a>
+
+    </div>
+
+
+    <!-- TABLA -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">
+                Usuarios registrados
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+
+                            <th>Usuario</th>
+
+                            <th>Nombre</th>
+
+                            <th>Email</th>
+
+                            <th>Rol</th>
+
+                            <th>Condominios</th>
+
+                            <th class="text-center">
+                                Acciones
+                            </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <!-- USUARIO -->
+                                    <td>
+                                        <strong>
+                                            @item.Username
+                                        </strong>
+                                    </td>
+
+
+                                    <!-- NOMBRE -->
+                                    <td>
+                                        @item.Nombre
+                                    </td>
+
+
+                                    <!-- EMAIL -->
+                                    <td>
+                                        @item.Email
+                                    </td>
+
+
+                                    <!-- ROL -->
+                                    <td>
+
+                                        @if (item.UsuariosRoles != null &&
+                                             item.UsuariosRoles.Any())
+                                        {
+                                            foreach (var usuarioRol in item.UsuariosRoles)
+                                            {
+                                                <span class="badge bg-primary me-1">
+                                                    @usuarioRol.Rol?.Nombre
+                                                </span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Sin rol
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- CONDOMINIOS -->
+                                    <td>
+
+                                        <span class="badge bg-secondary">
+                                            @(item.UsuariosCondominios?.Count ?? 0)
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- ACCIONES -->
+                                    <td class="text-center">
+
+                                        <a asp-action="Details"
+                                           asp-route-idusuario="@item.IdUsuario"
+                                           class="btn btn-sm btn-info text-white">
+                                            Ver
+                                        </a>    
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdUsuario"
+                                           class="btn btn-sm btn-warning">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-idusuario="@item.IdUsuario"
+                                           class="btn btn-sm btn-danger">
+                                            Eliminar
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+
+                                    No existen usuarios activos.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
