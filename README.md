@@ -19,3 +19,9 @@ Sistema web desarrollado en **ASP.NET Core MVC** y **Bootstrap 5** para la gesti
    - La base de datos inicia completamente vacía.
    - Antes de ejecutar la aplicación, es **indispensable ejecutar el script SQL con la estructura y los datos iniciales (seed)** en SQL Server.
    - Sin estos datos iniciales (roles, permisos, menús dinámicos, estados y catálogos base), el sistema no cargará los módulos ni permitirá navegar correctamente.
+  
+3. **Si no se carga los datos inciales se crea un usuario Administrador por código**
+   - Por código se crea un usuario con el rol Administrador para poder visualizar el sistema y todos los modulos que lo componen
+   - Este usuario con el rol específico se lo puede visualizar en la carpeta Utilitarios, en donde se tiene el archivo para iniciar el usuario el cual se carga en la base de datos Condominios
+   - El nombre de usuario creado es: `admin_condominio`
+   - La contraseña del usuario creado es: `1234`
